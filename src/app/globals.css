@@ -43,6 +43,13 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  html::-webkit-scrollbar,
+  body::-webkit-scrollbar {
+    display: none;
   }
 
   body {
@@ -50,6 +57,8 @@
     color: var(--color-forest);
     font-family: var(--font-sans);
     letter-spacing: -0.02em;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
   }

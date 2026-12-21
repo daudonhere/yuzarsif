@@ -165,13 +165,19 @@ export const donationContent: DonationContent = {
   description:
     "Di sini kami menampilkan kebutuhan yang sedang dikumpulkan. Setiap ajakan diarahkan pada program yang jelas dan dapat ditanyakan langsung kepada pengurus.",
   notice:
-    "Data pada bagian ini adalah contoh untuk pratinjau tampilan. Judul, target, dan status akan diganti dengan data resmi setelah kampanye dibuka.",
+    "Data dan foto pada bagian ini adalah contoh untuk pratinjau tampilan. Judul, target, status, dan foto akan diganti dengan data resmi setelah kampanye dibuka.",
   featured: {
     id: "asrama-contoh",
     status: "Contoh kampanye 01",
     title: "Pembangunan Asrama Pesantren",
     description:
       "Contoh ajakan untuk membantu ruang tidur, tempat wudu, dan ruang belajar santri. Detail teknis tidak ditampilkan sampai data resmi tersedia.",
+    image: {
+      src: "/images/program-asrama.webp",
+      alt: "Ilustrasi pekerja membangun dinding bata untuk asrama pesantren",
+      width: 1067,
+      height: 1600,
+    },
     target: "Menunggu data resmi",
     collected: "Menunggu data resmi",
     cta: {

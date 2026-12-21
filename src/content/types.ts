@@ -73,12 +73,16 @@ export interface DonationCampaign {
   cta: ActionLink;
 }
 
+export interface FeaturedDonationCampaign extends DonationCampaign {
+  image: ImageAsset;
+}
+
 export interface DonationContent {
   badge: string;
   title: string;
   description: string;
   notice: string;
-  featured: DonationCampaign;
+  featured: FeaturedDonationCampaign;
   items: DonationCampaign[];
 }
 

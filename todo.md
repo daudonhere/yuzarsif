@@ -78,7 +78,7 @@ Keputusan tindak lanjut:
 - [x] Hero gelap: badge lime, H1 3 baris, ikon pilar, deskripsi, 2 CTA, gambar utama dengan potongan gelap, kartu metrik "3 Pilar", pill kategori, kolom kanan dengan gambar vertikal.
 - [x] Tentang Kami: heading terpusat, dua gambar potret, paragraf, CTA, grid 4 kartu indikator, strip prinsip.
 - [x] Program Unggulan: carousel horizontal dengan 4 program, tombol sebelumnya/berikutnya, scroll-snap, dan indikator.
-- [x] Donasi yang Sedang Dibuka: section pine dengan papan kampanye contoh, label "Data contoh", teks "Menunggu data resmi", dan tiga CTA ke halaman penyiapan.
+- [x] Donasi yang Sedang Dibuka: section pine dengan papan kampanye contoh, foto berlabel "Foto contoh", label "Data contoh", teks "Menunggu data resmi", dan tiga CTA ke halaman penyiapan.
 - [x] Blog: artikel unggulan + 3 kartu artikel, menggantikan section Kabar.
 - [x] Prinsip Pengelolaan: carousel kartu gelap di tengah dan kartu samping lebih terang, menggantikan testimoni fiktif.
 - [x] FAQ: accordion aksesibel, satu item terbuka.
@@ -109,7 +109,7 @@ Keputusan tindak lanjut:
 - [x] `npm run typecheck` lulus.
 - [x] `npm run format:check` lulus.
 - [x] `npm run build` lulus.
-- [x] E2E Playwright (`npm run test:e2e`) **16 passed**, mencakup:
+- [x] E2E Playwright (`npm run test:e2e`) **17 passed**, mencakup:
   - [x] Urutan tujuh section utama di `main` sesuai permintaan.
   - [x] Muat halaman utama tanpa console error pada QA manual sebelumnya.
   - [x] Semua tautan navbar menuju section yang ada.
@@ -118,7 +118,8 @@ Keputusan tindak lanjut:
   - [x] Skip link, Tab/Enter/Space, Escape, Arrow keys pada kontrol yang relevan, dan focus ring terlihat.
   - [x] Carousel program dan prinsip berpindah, termasuk lewat keyboard.
   - [x] Accordion FAQ buka/tutup dengan klik dan keyboard.
-  - [x] Section donasi diberi label data contoh dan tidak menampilkan `Rp` atau persentase.
+  - [x] Section donasi memuat foto contoh, diberi label data contoh, dan tidak menampilkan `Rp` atau persentase.
+  - [x] Indikator scrollbar tersembunyi tetapi gulir halaman tetap bekerja.
   - [x] Tautan halaman lain menuju `/under-construction` dan menampilkan nama halaman.
   - [x] Tombol kembali dari under-construction ke beranda.
   - [x] Tidak ada horizontal overflow di 320, 360, 390, 414, 768, 1024, 1280, 1440, 1920.

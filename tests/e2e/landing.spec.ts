@@ -282,6 +282,10 @@ test("donation section is clearly labeled as sample data", async ({ page }) => {
   ).toBeVisible();
   await expect(donation.getByText("Data contoh", { exact: true })).toBeVisible();
   await expect(donation.getByText(/contoh untuk pratinjau tampilan/)).toBeVisible();
+  await expect(
+    donation.getByRole("img", { name: /Ilustrasi pekerja membangun dinding bata/ })
+  ).toBeVisible();
+  await expect(donation.getByText("Foto contoh", { exact: true })).toBeVisible();
   expect(await donation.getByText("Menunggu data resmi").count()).toBeGreaterThanOrEqual(2);
 
   const sectionText = (await donation.textContent()) ?? "";
@@ -292,6 +296,23 @@ test("donation section is clearly labeled as sample data", async ({ page }) => {
   await expect(
     page.getByRole("heading", { name: /Pembangunan Asrama Pesantren segera hadir/ })
   ).toBeVisible();
+});
+
+test("scrollbar indicator is hidden while page scrolling still works", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 720 });
+  await page.goto("/");
+
+  const scrollbarStyles = await page.evaluate(() => ({
+    root: getComputedStyle(document.documentElement).scrollbarWidth,
+    body: getComputedStyle(document.body).scrollbarWidth,
+  }));
+  expect(scrollbarStyles.root).toBe("none");
+  expect(scrollbarStyles.body).toBe("none");
+
+  expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBeGreaterThan(720);
+
+  await page.evaluate(() => window.scrollTo(0, 600));
+  await page.waitForFunction(() => window.scrollY > 400);
 });
 
 for (const viewport of viewports) {
