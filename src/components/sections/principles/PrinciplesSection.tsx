@@ -9,7 +9,7 @@ export function PrinciplesSection() {
   const content = principlesContent;
 
   return (
-    <section id="amanah" className="bg-paper text-forest">
+    <section id="prinsip" className="bg-paper text-forest">
       <Container className="py-20 sm:py-24 lg:py-[110px]">
         <Reveal className="max-w-[760px]">
           <Badge>{content.badge}</Badge>

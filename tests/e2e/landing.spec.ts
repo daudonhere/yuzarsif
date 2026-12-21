@@ -56,30 +56,32 @@ test("desktop navigation and key interactions work", async ({ page }) => {
   await expect(page.locator("#beranda").getByText("Merawat Amanah Umat").last()).toBeVisible();
   await expect(page.getByRole("link", { name: "Donasi Sekarang" }).first()).toBeVisible();
 
-  // Desktop nav anchor
-  await page.getByRole("link", { name: "Program" }).first().click();
-  await expect(page).toHaveURL(/#program/);
-  await expect(page.locator("#program")).toBeVisible();
+  const sectionOrder = await page
+    .locator("main section[id]")
+    .evaluateAll((nodes) => nodes.map((node) => node.id));
+  expect(sectionOrder).toEqual([
+    "beranda",
+    "tentang",
+    "program",
+    "donasi",
+    "blog",
+    "prinsip",
+    "faq",
+  ]);
 
-  // Pillars tabs
-  await page.getByRole("link", { name: "Pilar" }).first().click();
-  await expect(page.locator("#pilar")).toBeVisible();
-  const pilar = page.locator("#pilar");
-  await pilar.getByRole("tab", { name: "Memajukan Madrasah" }).click();
-  await expect(pilar.getByText("Mendukung guru, kurikulum, buku, dan sarana kelas")).toBeVisible();
-  await pilar.getByRole("tab", { name: "Merawat Anak Panti Asuhan" }).click();
-  await expect(
-    pilar.getByText("Memenuhi kebutuhan pangan, pendidikan, kesehatan dasar")
-  ).toBeVisible();
+  for (const [label, id] of [
+    ["Tentang", "tentang"],
+    ["Program", "program"],
+    ["Donasi", "donasi"],
+    ["Blog", "blog"],
+    ["Prinsip", "prinsip"],
+    ["FAQ", "faq"],
+  ]) {
+    await page.locator("header").getByRole("link", { name: label, exact: true }).click();
+    await expect(page).toHaveURL(new RegExp(`/#${id}$`));
+    await expect(page.locator(`#${id}`)).toBeVisible();
+  }
 
-  // Focus section
-  const fokus = page.locator("#fokus");
-  await expect(fokus.getByText("Dampak yang Kita Tumbuhkan Bersama")).toBeVisible();
-  await expect(fokus.getByText("Pesantren").first()).toBeVisible();
-  await expect(fokus.getByText("Madrasah").first()).toBeVisible();
-  await expect(fokus.getByText("Panti Asuhan").first()).toBeVisible();
-
-  // Programs carousel
   const next = page.getByRole("button", { name: "Program berikutnya" }).first();
   const prev = page.getByRole("button", { name: "Program sebelumnya" }).first();
   const live = page.locator('#program [aria-live="polite"]');
@@ -88,13 +90,15 @@ test("desktop navigation and key interactions work", async ({ page }) => {
   await prev.click();
   await expect(live).toContainText("Program 1 dari 4");
 
-  // Principles carousel
-  const prinsip = page.locator("#amanah");
+  const blog = page.locator("#blog");
+  await expect(blog.getByText("Blog Yayasan")).toBeVisible();
+  await expect(blog.getByText("Mengapa Asrama Layak Menjadi Prioritas Pertama")).toBeVisible();
+
+  const prinsip = page.locator("#prinsip");
   await expect(prinsip.locator('article[aria-live="polite"]')).toContainText("Transparan");
   await prinsip.getByRole("button", { name: "Prinsip berikutnya" }).click();
   await expect(prinsip.locator('article[aria-live="polite"]')).toContainText("Terverifikasi");
 
-  // FAQ
   const faq = page.locator("#faq");
   await faq.scrollIntoViewIfNeeded();
   const firstQuestion = faq.getByRole("button", { name: "Bagaimana donasi saya disalurkan?" });
@@ -110,13 +114,8 @@ test("desktop navigation and key interactions work", async ({ page }) => {
   await secondQuestion.click();
   await expect(secondQuestion).toHaveAttribute("aria-expanded", "false");
 
-  // Under construction navigation
   await page.locator("header").getByRole("link", { name: "Donasi Sekarang" }).click();
-  await expect(page).toHaveURL(/under-construction\?page=/);
-  await expect(page.getByRole("heading", { name: /segera hadir/i })).toBeVisible();
-  await expect(page.getByText(/sedang merapikan konten/i)).toBeVisible();
-  await page.getByRole("link", { name: "Kembali ke Beranda", exact: true }).click();
-  await expect(page).toHaveURL(/\/#beranda$/);
+  await expect(page).toHaveURL(/\/#donasi$/);
 
   await assertNoHorizontalOverflow(page);
 });
@@ -131,8 +130,8 @@ test("mobile menu works and closes on navigation", async ({ page }) => {
   await expect(dialog).toBeVisible();
   await expect(page.getByRole("button", { name: "Tutup menu" })).toBeVisible();
 
-  await dialog.getByRole("link", { name: "Kabar" }).click();
-  await expect(page).toHaveURL(/#kabar/);
+  await dialog.getByRole("link", { name: "Blog" }).click();
+  await expect(page).toHaveURL(/#blog/);
   await expect(dialog).toBeHidden();
 });
 
@@ -235,19 +234,9 @@ test("keyboard-only navigation reaches, activates, and escapes controls", async 
   await expect(dialog).toBeHidden();
 });
 
-test("tabs, accordion, and carousel work with keyboard", async ({ page }) => {
+test("accordion and carousels work with keyboard", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 960 });
   await page.goto("/");
-
-  const firstTab = page.getByRole("tab", { name: "Membangun Pesantren" });
-  const secondTab = page.getByRole("tab", { name: "Memajukan Madrasah" });
-  await firstTab.focus();
-  await expect(firstTab).toHaveAttribute("aria-selected", "true");
-  await page.keyboard.press("ArrowDown");
-  await expect(secondTab).toBeFocused();
-  await expect(secondTab).toHaveAttribute("aria-selected", "true");
-  await page.keyboard.press("Home");
-  await expect(firstTab).toHaveAttribute("aria-selected", "true");
 
   const question = page
     .locator("#faq")
@@ -279,7 +268,30 @@ test("tabs, accordion, and carousel work with keyboard", async ({ page }) => {
   expect(principleFocusStyle.style).not.toBe("none");
   expect(parseFloat(principleFocusStyle.width)).toBeGreaterThanOrEqual(2);
   await page.keyboard.press("Enter");
-  await expect(page.locator('#amanah article[aria-live="polite"]')).toContainText("Terverifikasi");
+  await expect(page.locator('#prinsip article[aria-live="polite"]')).toContainText("Terverifikasi");
+});
+
+test("donation section is clearly labeled as sample data", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto("/");
+
+  const donation = page.locator("#donasi");
+  await donation.scrollIntoViewIfNeeded();
+  await expect(
+    donation.getByRole("heading", { name: "Ajakan Donasi yang Sedang Dibuka" })
+  ).toBeVisible();
+  await expect(donation.getByText("Data contoh", { exact: true })).toBeVisible();
+  await expect(donation.getByText(/contoh untuk pratinjau tampilan/)).toBeVisible();
+  expect(await donation.getByText("Menunggu data resmi").count()).toBeGreaterThanOrEqual(2);
+
+  const sectionText = (await donation.textContent()) ?? "";
+  expect(sectionText).not.toMatch(/Rp\b|\d+\s*%/i);
+
+  await donation.getByRole("link", { name: "Tanyakan Donasi" }).first().click();
+  await expect(page).toHaveURL(/under-construction\?page=Donasi/);
+  await expect(
+    page.getByRole("heading", { name: /Pembangunan Asrama Pesantren segera hadir/ })
+  ).toBeVisible();
 });
 
 for (const viewport of viewports) {

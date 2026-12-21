@@ -8,8 +8,8 @@ import { Container } from "@/components/ui/Container";
 import { UnderConstructionArt } from "./UnderConstructionArt";
 
 const QUICK_LINKS = [
-  { label: "Pilar Program", href: "/#pilar" },
-  { label: "Program Kami", href: "/#program" },
+  { label: "Program Unggulan", href: "/#program" },
+  { label: "Donasi Aktif", href: "/#donasi" },
   { label: "Tanya Jawab", href: "/#faq" },
 ];
 

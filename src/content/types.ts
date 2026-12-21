@@ -46,35 +46,6 @@ export interface AboutContent {
   values: string[];
 }
 
-export interface Pillar {
-  id: string;
-  index: string;
-  title: string;
-  description: string;
-  image: ImageAsset;
-}
-
-export interface PillarsContent {
-  badge: string;
-  title: string;
-  description: string;
-  items: Pillar[];
-}
-
-export interface FocusCard {
-  index: string;
-  title: string;
-  description: string;
-}
-
-export interface FocusContent {
-  badge: string;
-  title: string;
-  description: string;
-  cards: [FocusCard, FocusCard, FocusCard];
-  images: [ImageAsset, ImageAsset];
-}
-
 export interface Program {
   id: string;
   meta: string;
@@ -92,19 +63,23 @@ export interface ProgramsContent {
   items: Program[];
 }
 
-export interface Story {
+export interface DonationCampaign {
+  id: string;
+  status: string;
   title: string;
-  description?: string;
-  image: ImageAsset;
+  description: string;
+  target: string;
+  collected: string;
   cta: ActionLink;
 }
 
-export interface StoriesContent {
+export interface DonationContent {
   badge: string;
   title: string;
   description: string;
-  featured: Story;
-  items: [Story, Story, Story];
+  notice: string;
+  featured: DonationCampaign;
+  items: DonationCampaign[];
 }
 
 export interface Principle {
@@ -138,19 +113,6 @@ export interface JournalContent {
   items: [Article, Article, Article];
 }
 
-export interface Role {
-  title: string;
-  tag: string;
-  image: ImageAsset;
-}
-
-export interface RolesContent {
-  badge: string;
-  title: string;
-  description: string;
-  items: [Role, Role, Role, Role];
-}
-
 export interface FaqItem {
   question: string;
   answer: string;
@@ -168,11 +130,8 @@ export interface ConnectContent {
   badge: string;
   title: string;
   description: string;
+  cta: ActionLink;
   background: ImageAsset;
-}
-
-export interface CategoryLink extends ActionLink {
-  icon: IconName;
 }
 
 export interface FooterContent {

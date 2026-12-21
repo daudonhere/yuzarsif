@@ -11,7 +11,7 @@ export function JournalSection() {
   const featured = content.featured;
 
   return (
-    <section id="kabar" className="bg-ink text-paper">
+    <section id="blog" className="bg-ink text-paper">
       <Container className="py-20 sm:py-24 lg:py-[110px]">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between lg:gap-12">
           <Reveal>

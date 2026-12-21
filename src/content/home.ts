@@ -2,15 +2,12 @@ import { underConstructionHref } from "@/lib/links";
 import type {
   AboutContent,
   ConnectContent,
-  FocusContent,
+  DonationContent,
+  FaqContent,
   HeroContent,
   JournalContent,
-  PillarsContent,
   PrinciplesContent,
   ProgramsContent,
-  RolesContent,
-  FaqContent,
-  StoriesContent,
 } from "./types";
 
 export const heroContent: HeroContent = {
@@ -23,7 +20,7 @@ export const heroContent: HeroContent = {
     { icon: "madrasah", label: "Madrasah" },
     { icon: "hands", label: "Panti Asuhan" },
   ],
-  primaryCta: { label: "Tunaikan Donasi", href: underConstructionHref("Donasi") },
+  primaryCta: { label: "Tunaikan Donasi", href: "/#donasi" },
   secondaryCta: { label: "Lihat Program", href: "/#program" },
   mainImage: {
     src: "/images/hero-santri.webp",
@@ -81,111 +78,9 @@ export const aboutContent: AboutContent = {
   values: ["Amanah", "Terbuka", "Terverifikasi", "Berdampingan", "Berkelanjutan"],
 };
 
-export const pillarsContent: PillarsContent = {
-  badge: "Misi & Pilar",
-  title: "Membangun Generasi, Merawat Sesama",
-  description:
-    "Kami percaya perubahan yang bertahan lahir dari pendidikan yang layak dan kepedulian yang hadir secara nyata. Karena itu, setiap program dijalankan bersama pengasuh, guru, relawan, dan warga setempat.",
-  items: [
-    {
-      id: "pesantren",
-      index: "01",
-      title: "Membangun Pesantren",
-      description:
-        "Menyiapkan asrama, ruang belajar, tempat ibadah, dan fasilitas dasar yang layak agar santri dapat menuntut ilmu dengan tenang.",
-      image: {
-        src: "/images/pilar-pesantren.webp",
-        alt: "Seorang ayah mendampingi anaknya membaca Al-Qur'an di dalam masjid",
-        width: 1227,
-        height: 1600,
-      },
-    },
-    {
-      id: "madrasah",
-      index: "02",
-      title: "Memajukan Madrasah",
-      description:
-        "Mendukung guru, kurikulum, buku, dan sarana kelas agar pendidikan diniyah dan ilmu umum berjalan seimbang.",
-      image: {
-        src: "/images/pilar-madrasah.webp",
-        alt: "Guru mendampingi siswa madrasah yang sedang belajar di ruang kelas",
-        width: 1600,
-        height: 1067,
-      },
-    },
-    {
-      id: "panti",
-      index: "03",
-      title: "Merawat Anak Panti Asuhan",
-      description:
-        "Memenuhi kebutuhan pangan, pendidikan, kesehatan dasar, dan pendampingan bagi anak asuh agar tumbuh aman dan percaya diri.",
-      image: {
-        src: "/images/pilar-panti.webp",
-        alt: "Seorang anak laki-laki tersenyum ceria di taman",
-        width: 900,
-        height: 1600,
-      },
-    },
-    {
-      id: "dhuafa",
-      index: "04",
-      title: "Mendampingi Keluarga Dhuafa",
-      description:
-        "Menyalurkan paket pangan, alat sekolah, dan dukungan harian bagi keluarga prasejahtera di sekitar pesantren dan madrasah.",
-      image: {
-        src: "/images/pilar-dhuafa.webp",
-        alt: "Relawan menyerahkan paket bantuan pangan kepada warga",
-        width: 1600,
-        height: 1067,
-      },
-    },
-  ],
-};
-
-export const focusContent: FocusContent = {
-  badge: "Fokus Program",
-  title: "Dampak yang Kita Tumbuhkan Bersama",
-  description:
-    "Tiga pilar ini saling menguatkan. Perubahan pada satu bidang membuka jalan bagi bidang lainnya.",
-  cards: [
-    {
-      index: "01",
-      title: "Pesantren",
-      description:
-        "Asrama, ruang belajar, dan biaya pendidikan agar santri dapat menuntut ilmu dengan tenang.",
-    },
-    {
-      index: "02",
-      title: "Madrasah",
-      description:
-        "Guru, buku, dan sarana kelas untuk menghidupkan pembelajaran diniyah dan ilmu umum.",
-    },
-    {
-      index: "03",
-      title: "Panti Asuhan",
-      description:
-        "Pangan, pendidikan, dan pendampingan bagi anak asuh agar tumbuh aman dan percaya diri.",
-    },
-  ],
-  images: [
-    {
-      src: "/images/program-madrasah.webp",
-      alt: "Guru membimbing siswa di ruang kelas madrasah yang hangat",
-      width: 1600,
-      height: 1067,
-    },
-    {
-      src: "/images/program-dapur.webp",
-      alt: "Relawan mengemas bantuan makanan ke dalam kardus",
-      width: 1600,
-      height: 1067,
-    },
-  ],
-};
-
 export const programsContent: ProgramsContent = {
-  badge: "Program Kami",
-  title: "Program yang Menumbuhkan Harapan",
+  badge: "Program Unggulan",
+  title: "Program Unggulan yang Menumbuhkan Harapan",
   description:
     "Program kami disusun untuk menjawab kebutuhan paling mendasar: tempat belajar yang layak, guru yang mendampingi, dan kebutuhan harian yang terpenuhi.",
   items: [
@@ -264,53 +159,52 @@ export const programsContent: ProgramsContent = {
   ],
 };
 
-export const storiesContent: StoriesContent = {
-  badge: "Cerita Program",
-  title: "Cerita yang Menyalakan Harapan",
+export const donationContent: DonationContent = {
+  badge: "Donasi Aktif",
+  title: "Ajakan Donasi yang Sedang Dibuka",
   description:
-    "Setiap program memiliki cerita tentang ruang yang diperbaiki, kesempatan yang dibuka, dan orang-orang yang bergerak bersama.",
+    "Di sini kami menampilkan kebutuhan yang sedang dikumpulkan. Setiap ajakan diarahkan pada program yang jelas dan dapat ditanyakan langsung kepada pengurus.",
+  notice:
+    "Data pada bagian ini adalah contoh untuk pratinjau tampilan. Judul, target, dan status akan diganti dengan data resmi setelah kampanye dibuka.",
   featured: {
-    title: "Asrama Baru, Semangat Baru",
+    id: "asrama-contoh",
+    status: "Contoh kampanye 01",
+    title: "Pembangunan Asrama Pesantren",
     description:
-      "Pembangunan asrama menjadi langkah awal agar santri memiliki tempat belajar yang layak, aman, dan dekat dengan tempat ibadah.",
-    image: {
-      src: "/images/program-asrama.webp",
-      alt: "Pekerja membangun dinding bata untuk asrama pesantren",
-      width: 1067,
-      height: 1600,
+      "Contoh ajakan untuk membantu ruang tidur, tempat wudu, dan ruang belajar santri. Detail teknis tidak ditampilkan sampai data resmi tersedia.",
+    target: "Menunggu data resmi",
+    collected: "Menunggu data resmi",
+    cta: {
+      label: "Tanyakan Donasi",
+      href: underConstructionHref("Donasi: Pembangunan Asrama Pesantren"),
     },
-    cta: { label: "Baca Cerita", href: underConstructionHref("Cerita Asrama Baru") },
   },
   items: [
     {
-      title: "Ruang Kelas yang Terang",
-      image: {
-        src: "/images/program-madrasah.webp",
-        alt: "Guru mendampingi siswa madrasah di ruang kelas",
-        width: 1600,
-        height: 1067,
+      id: "madrasah-contoh",
+      status: "Contoh kampanye 02",
+      title: "Kelas Madrasah yang Layak",
+      description:
+        "Contoh ajakan untuk sarana kelas dan sumber belajar. Tidak ada angka yang ditampilkan sebelum data resmi tersedia.",
+      target: "Menunggu data resmi",
+      collected: "Menunggu data resmi",
+      cta: {
+        label: "Tanyakan Donasi",
+        href: underConstructionHref("Donasi: Kelas Madrasah yang Layak"),
       },
-      cta: { label: "Baca Cerita", href: underConstructionHref("Cerita Ruang Kelas") },
     },
     {
-      title: "Makan Siang untuk Anak Asuh",
-      image: {
-        src: "/images/program-dapur.webp",
-        alt: "Relawan mengemas bantuan makanan ke dalam kardus",
-        width: 1600,
-        height: 1067,
+      id: "dapur-contoh",
+      status: "Contoh kampanye 03",
+      title: "Dapur Sosial Panti Asuhan",
+      description:
+        "Contoh ajakan untuk pangan dan kebutuhan harian anak asuh. Pengurus akan memverifikasi kebutuhan sebelum kampanye dibuka.",
+      target: "Menunggu data resmi",
+      collected: "Menunggu data resmi",
+      cta: {
+        label: "Tanyakan Donasi",
+        href: underConstructionHref("Donasi: Dapur Sosial Panti Asuhan"),
       },
-      cta: { label: "Baca Cerita", href: underConstructionHref("Cerita Dapur Sosial") },
-    },
-    {
-      title: "Guru yang Menemani",
-      image: {
-        src: "/images/pilar-pesantren.webp",
-        alt: "Seorang ayah mendampingi anaknya membaca Al-Qur'an di dalam masjid",
-        width: 1227,
-        height: 1600,
-      },
-      cta: { label: "Baca Cerita", href: underConstructionHref("Cerita Guru Pendamping") },
     },
   ],
 };
@@ -360,11 +254,11 @@ export const principlesContent: PrinciplesContent = {
 };
 
 export const journalContent: JournalContent = {
-  badge: "Kabar Yayasan",
+  badge: "Blog Yayasan",
   title: "Catatan dan Pelajaran dari Lapangan",
   description:
     "Kami membagikan proses, pertimbangan, dan pelajaran yang kami temui saat mendampingi pesantren, madrasah, dan panti asuhan.",
-  allCta: { label: "Semua Kabar", href: underConstructionHref("Kabar Yayasan") },
+  allCta: { label: "Semua Tulisan", href: underConstructionHref("Blog Yayasan") },
   featured: {
     tag: "Catatan Program",
     title: "Mengapa Asrama Layak Menjadi Prioritas Pertama",
@@ -372,7 +266,7 @@ export const journalContent: JournalContent = {
       "Asrama bukan sekadar tempat tidur. Ia adalah ruang pertama tempat santri belajar disiplin, kebersamaan, dan tanggung jawab.",
     cta: {
       label: "Baca Catatan",
-      href: underConstructionHref("Kabar: Mengapa Asrama Layak Menjadi Prioritas Pertama"),
+      href: underConstructionHref("Blog: Mengapa Asrama Layak Menjadi Prioritas Pertama"),
     },
     image: {
       src: "/images/program-asrama.webp",
@@ -387,7 +281,7 @@ export const journalContent: JournalContent = {
       title: "Buku dan Perabot yang Tahan Lama untuk Madrasah",
       cta: {
         label: "Baca Catatan",
-        href: underConstructionHref("Kabar: Buku dan Perabot yang Tahan Lama untuk Madrasah"),
+        href: underConstructionHref("Blog: Buku dan Perabot yang Tahan Lama untuk Madrasah"),
       },
       image: {
         src: "/images/program-madrasah.webp",
@@ -401,7 +295,7 @@ export const journalContent: JournalContent = {
       title: "Menjaga Gizi Anak Asuh dari Dapur Panti",
       cta: {
         label: "Baca Catatan",
-        href: underConstructionHref("Kabar: Menjaga Gizi Anak Asuh dari Dapur Panti"),
+        href: underConstructionHref("Blog: Menjaga Gizi Anak Asuh dari Dapur Panti"),
       },
       image: {
         src: "/images/program-dapur.webp",
@@ -415,62 +309,13 @@ export const journalContent: JournalContent = {
       title: "Peran Guru Pendamping dalam Belajar Kitab",
       cta: {
         label: "Baca Catatan",
-        href: underConstructionHref("Kabar: Peran Guru Pendamping dalam Belajar Kitab"),
+        href: underConstructionHref("Blog: Peran Guru Pendamping dalam Belajar Kitab"),
       },
       image: {
         src: "/images/role-pesantren.webp",
         alt: "Tiga pengajar membaca kitab bersama di serambi masjid",
         width: 1600,
         height: 1067,
-      },
-    },
-  ],
-};
-
-export const rolesContent: RolesContent = {
-  badge: "Peran",
-  title: "Empat Peran yang Bekerja Bersama",
-  description:
-    "Program berjalan karena ada orang-orang yang mengambil peran berbeda dengan tujuan yang sama: anak-anak tumbuh dengan layak dan ditemani.",
-  items: [
-    {
-      title: "Pengasuh Pesantren",
-      tag: "Pendidikan dan ibadah",
-      image: {
-        src: "/images/role-pesantren.webp",
-        alt: "Tiga pengajar membaca kitab bersama di serambi masjid",
-        width: 1600,
-        height: 1067,
-      },
-    },
-    {
-      title: "Guru Madrasah",
-      tag: "Kurikulum dan kelas",
-      image: {
-        src: "/images/program-madrasah.webp",
-        alt: "Guru mendampingi siswa madrasah di ruang kelas",
-        width: 1600,
-        height: 1067,
-      },
-    },
-    {
-      title: "Pendamping Panti Asuhan",
-      tag: "Pengasuhan dan gizi",
-      image: {
-        src: "/images/role-panti.webp",
-        alt: "Seorang ibu mendampingi anaknya dengan penuh perhatian",
-        width: 1067,
-        height: 1600,
-      },
-    },
-    {
-      title: "Relawan Lapangan",
-      tag: "Logistik dan penyaluran",
-      image: {
-        src: "/images/role-relawan.webp",
-        alt: "Para relawan menyiapkan paket bantuan untuk disalurkan",
-        width: 1600,
-        height: 1158,
       },
     },
   ],
@@ -515,7 +360,8 @@ export const connectContent: ConnectContent = {
   badge: "Tetap Terhubung",
   title: "Tetap Terhubung dengan Gerakan Kebaikan Yuzarsif",
   description:
-    "Kabar program, laporan penyaluran, dan ajakan bergotong royong akan kami bagikan melalui situs ini. Halaman kabar dan kanal resmi yayasan sedang disiapkan.",
+    "Tulisan program, laporan penyaluran, dan ajakan bergotong royong akan kami bagikan melalui situs ini. Mulai dari donasi yang sedang dibuka, Anda dapat mengambil peran hari ini.",
+  cta: { label: "Mulai Berdonasi", href: underConstructionHref("Donasi") },
   background: {
     src: "/images/cta-bg.webp",
     alt: "",

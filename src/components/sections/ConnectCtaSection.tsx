@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { Badge } from "@/components/ui/Badge";
+import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/ui/Reveal";
 import { connectContent } from "@/content/home";
@@ -31,6 +32,9 @@ export function ConnectCtaSection() {
             {content.title}
           </h2>
           <p className="text-lead text-paper/80 mt-5 max-w-[620px]">{content.description}</p>
+          <div className="mt-7">
+            <Button href={content.cta.href}>{content.cta.label}</Button>
+          </div>
         </Reveal>
       </Container>
     </section>

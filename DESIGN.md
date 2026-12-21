@@ -2,33 +2,50 @@
 
 ## Design Read
 
-Reading this as: landing page fundraising untuk yayasan sosial-pendidikan Indonesia (pesantren, madrasah, panti asuhan), dengan bahasa visual editorial gelap-hijau + aksen lime yang tegas, dial **ENERGY 2 / RHYTHM 3 / MOTION 2**.
+Reading this as: landing page fundraising untuk yayasan sosial-pendidikan Indonesia (pesantren, madrasah, panti asuhan), dengan bahasa visual editorial hijau hutan dan aksen lime yang tegas. Dial: **ENERGY 2 / RHYTHM 3 / MOTION 2**.
 
 - **ENERGY 2**: headline besar dan kontras tinggi, tetapi tetap tenang dan amanah. Tidak ada efek berlebihan.
-- **RHYTHM 3**: section berganti terang dan gelap, komposisi bervariasi (tiga kolom, split asimetris, grid asimetris, carousel, accordion).
-- **MOTION 2**: hero masuk bertahap, reveal on scroll halus, carousel dan tabs yang dikendalikan pengguna. Tidak ada loop tanpa henti.
+- **RHYTHM 3**: section berganti terang dan gelap, komposisi bervariasi. Urutan baru: hero forest, tentang paper, program paper, donasi pine, blog ink, prinsip paper, FAQ paper, CTA forest.
+- **MOTION 2**: hero masuk bertahap, reveal on scroll halus, carousel dan accordion yang dikendalikan pengguna. Tidak ada auto-advance atau loop tanpa henti.
+
+## Urutan Section dan Alasan
+
+| Section                   | Alasan                                                                                                                                                  |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Navbar/topbar             | Memberi akses cepat ke tujuh section utama dan tombol donasi. Nav mengikuti struktur baru, bukan section lama.                                          |
+| Hero                      | Satu fokal di layar pertama: headline tiga baris, dua CTA, dan gambar utama.                                                                            |
+| Tentang Kami              | Menjelaskan latar belakang yayasan sebelum pengunjung melihat program.                                                                                  |
+| Program Unggulan          | Menampilkan empat program konkret yang menjadi dasar ajakan donasi.                                                                                     |
+| Donasi yang Sedang Dibuka | Memberi tempat khusus bagi ajakan donasi. Karena data kampanye belum tersedia, seluruh kartu diberi label "Data contoh" dan tidak memakai angka rekaan. |
+| Blog                      | Menampilkan catatan dan panduan, menggantikan section "Kabar" sebelumnya.                                                                               |
+| Prinsip                   | Menggantikan testimoni sesuai keputusan produk. Tidak ada nama atau kutipan fiktif.                                                                     |
+| FAQ                       | Menjawab pertanyaan praktis tentang donasi, program, relawan, dan laporan.                                                                              |
+| CTA                       | Mengakhiri narasi dengan satu aksi donasi yang jelas.                                                                                                   |
+| Footer                    | Menutup halaman dengan wordmark, tautan, disclaimer foto, dan kembali ke atas.                                                                          |
 
 ## Alasan Keputusan Visual (R-31)
 
 | Keputusan                                   | Alasan                                                                                                                    |
 | ------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
 | Hijau hutan gelap `#09251e` dan `#0b1e1b`   | Membawa makna ketenangan, pertumbuhan, dan keberkahan, sekaligus menjadi latar kontras untuk lime.                        |
+| `pine` `#0e3a2d` untuk section donasi       | Membedakan ajakan donasi dari hero dan blog tanpa menambah aksen baru.                                                    |
 | Lime `#c7f037` hanya untuk aksi dan penanda | Satu aksen yang mengarahkan mata ke donasi, badge bagian, dan penanda aktif.                                              |
 | Space Grotesk untuk seluruh teks            | Satu keluarga huruf dengan karakter geometris-humanis, tracking rapat di headline, dan tetap terbaca di body.             |
-| Headline 3 baris di hero                    | Mengikuti irama referensi dan menciptakan fokus tunggal di layar pertama.                                                 |
+| Headline 3 baris di hero                    | Menciptakan fokus tunggal di layar pertama.                                                                               |
 | Kartu sudut 8-16px, tombol 6px              | Radius kecil untuk aksi, radius sedang untuk wadah, sehingga bentuk tidak seragam.                                        |
 | Reveal on scroll tipis                      | Mengarahkan perhatian ke bagian yang baru masuk layar tanpa mengganggu pembacaan.                                         |
 | Tanpa angka dampak fiktif                   | Kejujuran data lebih penting daripada memenuhi pola template. Angka yang tampil adalah hitungan faktual dari isi halaman. |
+| Donasi contoh diberi label tegas            | Permintaan dummy dipenuhi tanpa menyajikan target, nominal, atau progres palsu sebagai data nyata.                        |
 | Carousel prinsip menggantikan testimoni     | Tidak ada testimoni palsu. Struktur visual tetap sama, isinya prinsip pengelolaan amanah.                                 |
-| Kartu peran dengan gambar simbolik          | Tidak menampilkan wajah atau nama tokoh fiktif sebagai tim nyata.                                                         |
+| Tidak ada strip kategori                    | Section lama dihapus sesuai permintaan agar urutan halaman tetap fokus pada daftar baru.                                  |
 
 ## Token Warna
 
 | Token         | Nilai                    | Pemakaian                                 |
 | ------------- | ------------------------ | ----------------------------------------- |
-| `forest`      | `#09251e`                | Latar hero, heading gelap                 |
-| `ink`         | `#0b1e1b`                | Latar section gelap, kartu gelap          |
-| `pine`        | `#0e3a2d`                | Kartu di atas latar gelap, border         |
+| `forest`      | `#09251e`                | Latar hero, kartu donasi, heading gelap   |
+| `ink`         | `#0b1e1b`                | Latar blog, kartu prinsip, footer         |
+| `pine`        | `#0e3a2d`                | Latar section donasi                      |
 | `moss`        | `#265547`                | Border kartu terang di latar gelap        |
 | `lime`        | `#c7f037`                | Aksi utama, badge, penanda                |
 | `paper`       | `#f3f3f3`                | Latar section terang, teks di latar gelap |
@@ -39,14 +56,15 @@ Reading this as: landing page fundraising untuk yayasan sosial-pendidikan Indone
 ## Tipografi
 
 - Font: Space Grotesk (400, 500, 600, 700).
-- Hero: `clamp(2.75rem, 5vw, 4.5rem)`, line-height 0.92, tracking -0.04em, weight 500.
-- Section heading: `clamp(2.1rem, 4.2vw, 3.75rem)`, line-height 0.95, tracking -0.04em, weight 500.
-- Body: 16-18px, line-height 1.35, tracking -0.02em.
-- Label/badge: 13px, weight 500.
+- Hero: `clamp(2.875rem, 5.4vw, 4.5rem)`, line-height 0.92, tracking -0.04em, weight 500.
+- Section heading: `clamp(2.125rem, 4.2vw, 3.75rem)`, line-height 0.98, tracking -0.04em, weight 500.
+- Body: 15-18px, line-height 1.35-1.5, tracking -0.02em.
+- Label/badge: 12-13px, weight 500.
 
 ## Batasan Konten
 
 - Bahasa Indonesia.
 - Tidak memakai em dash.
 - Tidak mengklaim nomor izin, sertifikasi, jumlah donasi, jumlah santri, atau mitra yang belum terverifikasi.
+- Data donasi contoh harus selalu terbaca sebagai contoh, bukan kampanye resmi.
 - Semua tautan halaman yang belum tersedia menuju `/under-construction?page=...`.

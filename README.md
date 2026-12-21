@@ -1,6 +1,8 @@
-# Yayasan Yuzarsif — Landing Page
+# Yayasan Yuzarsif: Landing Page
 
 Landing page Next.js (App Router) untuk Yayasan Yuzarsif, organisasi yang berfokus pada pembangunan pesantren, penguatan madrasah, dan bantuan sosial untuk panti asuhan.
+
+Urutan homepage: navbar/topbar, hero, tentang, program unggulan, donasi yang sedang dibuka, blog, prinsip pengganti testimoni, FAQ, CTA, footer.
 
 ## Stack
 
@@ -10,12 +12,12 @@ Landing page Next.js (App Router) untuk Yayasan Yuzarsif, organisasi yang berfok
 
 ## Struktur utama
 
-- `src/app/` — layout, halaman utama, halaman under-construction, not-found
-- `src/components/ui/` — komponen atomik (Button, Badge, Container, Reveal, dll.)
-- `src/components/layout/` — Header, MobileMenu, Footer, CategoryStrip
-- `src/components/sections/` — section landing page (hero, pillars, programs, FAQ, dll.)
-- `src/content/` — konten/teks terpusat (Indonesian)
-- `public/images/` — aset gambar WebP lokal
+- `src/app/`: layout, halaman utama, halaman under-construction, not-found
+- `src/components/ui/`: komponen atomik (Button, Badge, Container, Reveal, dll.)
+- `src/components/layout/`: Header, MobileMenu, Footer
+- `src/components/sections/`: section landing page (hero, tentang, program, donasi, blog, prinsip, FAQ, CTA)
+- `src/content/`: konten/teks terpusat (Indonesian)
+- `public/images/`: aset gambar WebP lokal
 
 ## Menjalankan lokal
 
@@ -28,22 +30,24 @@ Buka `http://localhost:3000`.
 
 ## Skrip
 
-- `npm run dev` — dev server
-- `npm run build` — production build
-- `npm run start` — jalankan build produksi
-- `npm run lint` — ESLint
-- `npm run typecheck` — TypeScript check
-- `npm run format` — format dengan Prettier
-- `npm run test:e2e` — Playwright e2e (butuh build)
+- `npm run dev`: dev server
+- `npm run build`: production build
+- `npm run start`: jalankan build produksi
+- `npm run lint`: ESLint
+- `npm run typecheck`: TypeScript check
+- `npm run format`: format dengan Prettier
+- `npm run test:e2e`: Playwright e2e (butuh build)
 
 ## Catatan konten & aset
 
 - Seluruh copy pada situs ini menggunakan Bahasa Indonesia.
 - Foto adalah ilustrasi stok (Pexels) yang diunduh dan dioptimasi ke WebP, **bukan dokumentasi penerima manfaat Yayasan Yuzarsif**.
+- Bagian "Donasi yang Sedang Dibuka" memakai data contoh yang diberi label jelas. Tidak ada target, nominal, atau progres donasi rekaan yang ditampilkan sebagai data nyata.
+- Testimoni diganti dengan section prinsip pengelolaan amanah, sesuai keputusan produk.
 - Link yang belum memiliki halaman tujuan diarahkan ke `/under-construction?page=...` agar alur tetap jelas.
 
 ## QA
 
 - `npm run lint`, `npm run typecheck`, `npm run format:check`, dan `npm run build` lulus.
-- `npm run test:e2e`: 15 test lulus, termasuk keyboard-only dan cek overflow 320px sampai 1920px.
+- `npm run test:e2e`: 16 test lulus, termasuk urutan section, keyboard-only, data contoh donasi, dan cek overflow 320px sampai 1920px.
 - Audit kontras WCAG AA dan Delivery Gate antislop tercatat di `anti-slop/delivery-gate-2026-12-22.md`.

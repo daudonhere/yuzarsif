@@ -1,5 +1,5 @@
 import { underConstructionHref } from "@/lib/links";
-import type { CategoryLink, FooterContent, NavItem } from "./types";
+import type { FooterContent, NavItem } from "./types";
 
 export const siteConfig = {
   name: "Yayasan Yuzarsif",
@@ -13,56 +13,48 @@ export const siteConfig = {
 export const navItems: NavItem[] = [
   { label: "Beranda", href: "/#beranda" },
   { label: "Tentang", href: "/#tentang" },
-  { label: "Pilar", href: "/#pilar" },
   { label: "Program", href: "/#program" },
-  { label: "Cerita", href: "/#cerita" },
-  { label: "Kabar", href: "/#kabar" },
+  { label: "Donasi", href: "/#donasi" },
+  { label: "Blog", href: "/#blog" },
+  { label: "Prinsip", href: "/#prinsip" },
+  { label: "FAQ", href: "/#faq" },
 ];
 
 export const headerCta = {
   label: "Donasi Sekarang",
-  href: underConstructionHref("Donasi"),
+  href: "/#donasi",
 };
-
-export const categoryLinks: CategoryLink[] = [
-  { label: "Pesantren", href: "/#pilar", icon: "book" },
-  { label: "Madrasah", href: "/#pilar", icon: "madrasah" },
-  { label: "Panti Asuhan", href: "/#pilar", icon: "hands" },
-  { label: "Program", href: "/#program", icon: "list" },
-  { label: "Donasi", href: underConstructionHref("Donasi"), icon: "heart" },
-];
 
 export const footerContent: FooterContent = {
   title: "Bersama, Kita Rawat Harapan dan Bangun Generasi",
   description:
     "Setiap kontribusi membantu menghadirkan ruang belajar yang layak dan lingkungan yang lebih hangat bagi anak-anak.",
-  cta: { label: "Mulai Berdonasi", href: underConstructionHref("Donasi") },
+  cta: { label: "Mulai Berdonasi", href: "/#donasi" },
   columns: [
     {
       title: "Jelajahi",
       links: [
         { label: "Beranda", href: "/#beranda" },
         { label: "Tentang Kami", href: "/#tentang" },
-        { label: "Pilar Program", href: "/#pilar" },
-        { label: "Program", href: "/#program" },
+        { label: "Program Unggulan", href: "/#program" },
+        { label: "Donasi Aktif", href: "/#donasi" },
       ],
     },
     {
       title: "Keterlibatan",
       links: [
-        { label: "Cerita Program", href: "/#cerita" },
-        { label: "Prinsip Amanah", href: "/#amanah" },
-        { label: "Kabar Yayasan", href: "/#kabar" },
+        { label: "Blog Yayasan", href: "/#blog" },
+        { label: "Prinsip Amanah", href: "/#prinsip" },
         { label: "Tanya Jawab", href: "/#faq" },
+        { label: "Hubungi Pengurus", href: underConstructionHref("Kontak") },
       ],
     },
     {
       title: "Halaman",
       links: [
-        { label: "Donasi", href: underConstructionHref("Donasi") },
         { label: "Laporan Penyaluran", href: underConstructionHref("Laporan Penyaluran") },
         { label: "Kebijakan Privasi", href: underConstructionHref("Kebijakan Privasi") },
-        { label: "Kontak", href: underConstructionHref("Kontak") },
+        { label: "Tentang Kami", href: underConstructionHref("Tentang Kami") },
       ],
     },
   ],
