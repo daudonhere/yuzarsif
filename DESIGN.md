@@ -6,7 +6,7 @@ Reading this as: landing page fundraising untuk yayasan sosial-pendidikan Indone
 
 - **ENERGY 2**: headline besar dan kontras tinggi, tetapi tetap tenang dan amanah. Tidak ada efek berlebihan.
 - **RHYTHM 3**: section berganti terang dan gelap, komposisi bervariasi. Urutan baru: hero forest, tentang paper, program paper, donasi pine, blog ink, prinsip paper, FAQ paper, CTA forest.
-- **MOTION 2**: hero masuk bertahap, reveal on scroll halus, carousel dan accordion yang dikendalikan pengguna. Tidak ada auto-advance atau loop tanpa henti.
+- **MOTION 2**: hero masuk bertahap, reveal on scroll halus, carousel dan accordion yang dikendalikan pengguna. Hanya carousel hero yang bergerak otomatis, dengan tombol jeda dan penghormatan `prefers-reduced-motion`; carousel lain tetap manual.
 
 ## Urutan Section dan Alasan
 
@@ -14,7 +14,7 @@ Reading this as: landing page fundraising untuk yayasan sosial-pendidikan Indone
 | ------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Navbar/topbar             | Header melayang (`fixed`) di semua lebar layar, tetap di posisi saat menggulir, dan diberi jarak agar tidak menimpa konten hero. Nav mengikuti struktur baru, bukan section lama.      |
 | Hero                      | Carousel tiga slide di layar pertama. Tiap slide memuat headline tiga baris, deskripsi, dua CTA, dan gambar; fokal tetap tunggal pada slide aktif.                                     |
-| Tentang Kami              | Menjelaskan latar belakang yayasan sebelum pengunjung melihat program.                                                                                                                 |
+| Tentang Kami              | Menjelaskan latar belakang yayasan sebelum pengunjung melihat program. Kartu statistik sengaja dihapus agar tidak membawa angka ringkasan.                                             |
 | Program Unggulan          | Menampilkan empat program konkret yang menjadi dasar ajakan donasi.                                                                                                                    |
 | Donasi yang Sedang Dibuka | Carousel tiga kampanye contoh dengan foto ringkas. Karena data kampanye belum tersedia, kartu diberi label "Data contoh", foto berlabel "Foto contoh", dan tidak memakai angka rekaan. |
 | Blog                      | Menampilkan catatan dan panduan, menggantikan section "Kabar" sebelumnya.                                                                                                              |
@@ -25,26 +25,27 @@ Reading this as: landing page fundraising untuk yayasan sosial-pendidikan Indone
 
 ## Alasan Keputusan Visual (R-31)
 
-| Keputusan                                   | Alasan                                                                                                                                                |
-| ------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Hijau hutan gelap `#09251e` dan `#0b1e1b`   | Membawa makna ketenangan, pertumbuhan, dan keberkahan, sekaligus menjadi latar kontras untuk lime.                                                    |
-| `pine` `#0e3a2d` untuk section donasi       | Membedakan ajakan donasi dari hero dan blog tanpa menambah aksen baru.                                                                                |
-| Lime `#c7f037` hanya untuk aksi dan penanda | Satu aksen yang mengarahkan mata ke donasi, badge bagian, dan penanda aktif.                                                                          |
-| Space Grotesk untuk seluruh teks            | Satu keluarga huruf dengan karakter geometris-humanis, tracking rapat di headline, dan tetap terbaca di body.                                         |
-| Headline 3 baris di hero                    | Menciptakan fokus tunggal di layar pertama.                                                                                                           |
-| Carousel konten hero                        | Tiga slide membawa narasi yayasan tanpa menambah section. Tombol dan geser mengendalikan perpindahan, tanpa auto-advance.                             |
-| Gambar hero berukuran ringkas               | Rasio dibatasi 4:3 di mobile dan 16:10 di desktop, dengan gambar samping maksimal 420px, agar teks tetap menjadi fokal.                               |
-| Header melayang dengan jarak aman           | `fixed` di semua breakpoint. Hero diberi padding atas dan anchor memakai `scroll-margin-top` agar header tidak menutupi judul saat berpindah section. |
-| Carousel kampanye donasi                    | Kampanye lain dapat dilihat di tempat yang sama, sehingga urutan halaman tetap sesuai daftar yang diminta.                                            |
-| Kartu sudut 8-16px, tombol 6px              | Radius kecil untuk aksi, radius sedang untuk wadah, sehingga bentuk tidak seragam.                                                                    |
-| Reveal on scroll tipis                      | Mengarahkan perhatian ke bagian yang baru masuk layar tanpa mengganggu pembacaan.                                                                     |
-| Tanpa angka dampak fiktif                   | Kejujuran data lebih penting daripada memenuhi pola template. Angka yang tampil adalah hitungan faktual dari isi halaman.                             |
-| Donasi contoh diberi label tegas            | Permintaan dummy dipenuhi tanpa menyajikan target, nominal, atau progres palsu sebagai data nyata.                                                    |
-| Foto contoh pada kartu donasi               | Setiap kartu memakai foto stok berlabel "Foto contoh" dan dinyatakan sebagai ilustrasi di footer.                                                     |
-| Foto kartu donasi berukuran ringkas         | Tinggi foto dibatasi 128px di mobile dan 144px di desktop agar teks kampanye tetap menjadi fokus utama.                                               |
-| Scrollbar disembunyikan secara visual       | Tampilan lebih bersih tanpa mengubah perilaku gulir. CSS hanya menyembunyikan indikator, bukan menonaktifkan scroll.                                  |
-| Carousel prinsip menggantikan testimoni     | Tidak ada testimoni palsu. Struktur visual tetap sama, isinya prinsip pengelolaan amanah.                                                             |
-| Tidak ada strip kategori                    | Section lama dihapus sesuai permintaan agar urutan halaman tetap fokus pada daftar baru.                                                              |
+| Keputusan                                   | Alasan                                                                                                                                                            |
+| ------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Hijau hutan gelap `#09251e` dan `#0b1e1b`   | Membawa makna ketenangan, pertumbuhan, dan keberkahan, sekaligus menjadi latar kontras untuk lime.                                                                |
+| `pine` `#0e3a2d` untuk section donasi       | Membedakan ajakan donasi dari hero dan blog tanpa menambah aksen baru.                                                                                            |
+| Lime `#c7f037` hanya untuk aksi dan penanda | Satu aksen yang mengarahkan mata ke donasi, badge bagian, dan penanda aktif.                                                                                      |
+| Space Grotesk untuk seluruh teks            | Satu keluarga huruf dengan karakter geometris-humanis, tracking rapat di headline, dan tetap terbaca di body.                                                     |
+| Headline 3 baris di hero                    | Menciptakan fokus tunggal di layar pertama.                                                                                                                       |
+| Carousel konten hero                        | Tiga slide membawa narasi yayasan tanpa menambah section. Slide berganti otomatis setiap 4,5 detik, dengan tombol jeda dan penghormatan `prefers-reduced-motion`. |
+| Gambar hero berukuran ringkas               | Rasio dibatasi 4:3 di mobile dan 16:10 di desktop, dengan gambar samping maksimal 420px, agar teks tetap menjadi fokal.                                           |
+| Header melayang dengan jarak aman           | `fixed` di semua breakpoint. Hero diberi padding atas dan anchor memakai `scroll-margin-top` agar header tidak menutupi judul saat berpindah section.             |
+| Carousel kampanye donasi                    | Kampanye lain dapat dilihat di tempat yang sama, sehingga urutan halaman tetap sesuai daftar yang diminta.                                                        |
+| Kartu sudut 8-16px, tombol 6px              | Radius kecil untuk aksi, radius sedang untuk wadah, sehingga bentuk tidak seragam.                                                                                |
+| Reveal on scroll tipis                      | Mengarahkan perhatian ke bagian yang baru masuk layar tanpa mengganggu pembacaan.                                                                                 |
+| Tanpa angka dampak fiktif                   | Kejujuran data lebih penting daripada memenuhi pola template. Angka yang tampil adalah hitungan faktual dari isi halaman.                                         |
+| Tidak ada kartu statistik di Tentang        | Empat kartu ringkasan dihapus sesuai permintaan, termasuk angka pilar, jenjang, tujuan, dan kelompok sasaran.                                                     |
+| Donasi contoh diberi label tegas            | Permintaan dummy dipenuhi tanpa menyajikan target, nominal, atau progres palsu sebagai data nyata.                                                                |
+| Foto contoh pada kartu donasi               | Setiap kartu memakai foto stok berlabel "Foto contoh" dan dinyatakan sebagai ilustrasi di footer.                                                                 |
+| Foto kartu donasi berukuran ringkas         | Tinggi foto dibatasi 128px di mobile dan 144px di desktop agar teks kampanye tetap menjadi fokus utama.                                                           |
+| Scrollbar disembunyikan secara visual       | Tampilan lebih bersih tanpa mengubah perilaku gulir. CSS hanya menyembunyikan indikator, bukan menonaktifkan scroll.                                              |
+| Carousel prinsip menggantikan testimoni     | Tidak ada testimoni palsu. Struktur visual tetap sama, isinya prinsip pengelolaan amanah.                                                                         |
+| Tidak ada strip kategori                    | Section lama dihapus sesuai permintaan agar urutan halaman tetap fokus pada daftar baru.                                                                          |
 
 ## Token Warna
 

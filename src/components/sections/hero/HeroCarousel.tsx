@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useCallback, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
@@ -16,11 +16,35 @@ interface HeroCarouselProps {
 const ARROW_CLASS =
   "flex size-11 items-center justify-center rounded-[8px] bg-lime text-forest transition-[background-color,transform] duration-300 hover:bg-lime-soft active:scale-95";
 
+const AUTOPLAY_DELAY = 4500;
+
+function subscribeToReducedMotion(callback: () => void) {
+  const media = window.matchMedia("(prefers-reduced-motion: reduce)");
+  media.addEventListener("change", callback);
+  return () => media.removeEventListener("change", callback);
+}
+
+function getReducedMotionSnapshot() {
+  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
+
+function getServerReducedMotionSnapshot() {
+  return false;
+}
+
 export function HeroCarousel({ content }: HeroCarouselProps) {
   const [activeIndex, setActiveIndex] = useState(0);
+  const [userPaused, setUserPaused] = useState(false);
+  const prefersReduced = useSyncExternalStore(
+    subscribeToReducedMotion,
+    getReducedMotionSnapshot,
+    getServerReducedMotionSnapshot
+  );
   const trackRef = useRef<HTMLDivElement>(null);
   const slideRefs = useRef<Array<HTMLElement | null>>([]);
+  const activeIndexRef = useRef(0);
   const slides = content.slides;
+  const isPaused = userPaused || prefersReduced;
 
   const goTo = useCallback(
     (index: number) => {
@@ -41,6 +65,16 @@ export function HeroCarousel({ content }: HeroCarouselProps) {
     },
     [slides.length]
   );
+
+  useEffect(() => {
+    activeIndexRef.current = activeIndex;
+  }, [activeIndex]);
+
+  useEffect(() => {
+    if (isPaused || slides.length < 2) return;
+    const timer = window.setInterval(() => goTo(activeIndexRef.current + 1), AUTOPLAY_DELAY);
+    return () => window.clearInterval(timer);
+  }, [goTo, isPaused, slides.length]);
 
   const handleScroll = () => {
     const track = trackRef.current;
@@ -170,6 +204,15 @@ export function HeroCarousel({ content }: HeroCarouselProps) {
             : ""}
         </p>
         <div className="flex gap-2">
+          <button
+            type="button"
+            aria-label={userPaused ? "Putar carousel hero" : "Jeda carousel hero"}
+            aria-pressed={userPaused}
+            onClick={() => setUserPaused((current) => !current)}
+            className="border-paper/30 bg-forest/60 text-paper hover:bg-forest flex size-11 items-center justify-center rounded-[8px] border transition-colors duration-200"
+          >
+            <Icon name={userPaused ? "play" : "pause"} className="size-5" />
+          </button>
           <button
             type="button"
             aria-label="Slide hero sebelumnya"

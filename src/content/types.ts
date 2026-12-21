@@ -43,8 +43,6 @@ export interface AboutContent {
   markLabel: string;
   paragraphs: string[];
   cta: ActionLink;
-  stats: Array<{ value: string; label: string }>;
-  statsNote: string;
   leftImage: ImageAsset;
   rightImage: ImageAsset;
   valuesLabel: string;

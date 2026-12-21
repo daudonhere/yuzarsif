@@ -51,21 +51,6 @@ export function AboutSection() {
             <div className="mt-8">
               <Button href={content.cta.href}>{content.cta.label}</Button>
             </div>
-
-            <ul className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2" aria-label="Cakupan program">
-              {content.stats.map((stat) => (
-                <li
-                  key={stat.label}
-                  className="bg-ink text-paper flex min-h-[98px] flex-col justify-between rounded-[8px] px-5 py-5"
-                >
-                  <p className="text-[36px] leading-none font-medium tracking-[-0.04em]">
-                    {stat.value}
-                  </p>
-                  <p className="text-paper/70 mt-3 text-[16px] leading-none">{stat.label}</p>
-                </li>
-              ))}
-            </ul>
-            <p className="text-forest/65 mt-3 text-[12px] leading-snug">{content.statsNote}</p>
           </Reveal>
 
           <Reveal delay={200} className="order-3 lg:mt-[200px] xl:mt-[220px]">

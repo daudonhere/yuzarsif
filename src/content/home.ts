@@ -90,13 +90,6 @@ export const aboutContent: AboutContent = {
     "Setiap amanah kami kelola dengan terbuka, dari pencatatan donasi hingga penyaluran bantuan, agar manfaatnya terasa nyata dan dapat dipertanggungjawabkan.",
   ],
   cta: { label: "Kenali Yayasan Kami", href: underConstructionHref("Tentang Kami") },
-  stats: [
-    { value: "3", label: "Pilar Program" },
-    { value: "2", label: "Jenjang Pendidikan" },
-    { value: "1", label: "Tujuan Bersama" },
-    { value: "3", label: "Kelompok Sasaran" },
-  ],
-  statsNote: "Cakupan program yang ditampilkan di situs ini.",
   leftImage: {
     src: "/images/about-anak.webp",
     alt: "Sekelompok siswi madrasah berhijab tersenyum bersama di halaman sekolah",

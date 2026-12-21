@@ -19,6 +19,8 @@ export type IconName =
   | "sprout"
   | "list"
   | "megaphone"
+  | "play"
+  | "pause"
   | "rub";
 
 const ICON_PATHS: Record<IconName, ReactNode> = {
@@ -119,6 +121,13 @@ const ICON_PATHS: Record<IconName, ReactNode> = {
       <path d="m7 9.6 10-4.1v12.6l-10-4" />
       <path d="M17 9.6c1.2.9 1.2 4 0 4.9" />
       <path d="m8.8 14.5.9 4.3" />
+    </>
+  ),
+  play: <path d="M8 5.5 18 12 8 18.5V5.5Z" fill="currentColor" stroke="none" />,
+  pause: (
+    <>
+      <path d="M8.5 5.5v13" />
+      <path d="M15.5 5.5v13" />
     </>
   ),
   rub: (

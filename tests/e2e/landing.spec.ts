@@ -69,6 +69,16 @@ test("desktop navigation and key interactions work", async ({ page }) => {
     "faq",
   ]);
 
+  const about = page.locator("#tentang");
+  for (const label of [
+    "Pilar Program",
+    "Jenjang Pendidikan",
+    "Tujuan Bersama",
+    "Kelompok Sasaran",
+  ]) {
+    expect(await about.getByText(label, { exact: true }).count()).toBe(0);
+  }
+
   for (const [label, id] of [
     ["Tentang", "tentang"],
     ["Program", "program"],
@@ -136,6 +146,26 @@ test("hero carousel moves between slides", async ({ page }) => {
 
   await hero.getByRole("button", { name: "Slide hero sebelumnya" }).click();
   await expect(live).toContainText("Slide 1 dari 3: Membangun Generasi Berdaya");
+});
+
+test("hero carousel advances automatically and can be paused", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 960 });
+  await page.goto("/");
+
+  const hero = page.locator("#beranda");
+  const live = hero.locator('[aria-live="polite"]');
+  await expect(live).toContainText("Slide 1 dari 3", { timeout: 3000 });
+  await expect(live).toContainText("Slide 2 dari 3", { timeout: 8000 });
+
+  await hero.getByRole("button", { name: "Jeda carousel hero" }).click();
+  await page.mouse.move(0, 0);
+  const pausedText = (await live.textContent()) ?? "";
+  await page.waitForTimeout(5200);
+  expect(await live.textContent()).toBe(pausedText);
+
+  await hero.getByRole("button", { name: "Putar carousel hero" }).click();
+  await page.mouse.move(0, 0);
+  await expect(live).toContainText("Slide 3 dari 3", { timeout: 8000 });
 });
 
 test("header stays afloat and clears hero content", async ({ page }) => {

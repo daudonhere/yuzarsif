@@ -75,8 +75,8 @@ Keputusan tindak lanjut:
 ## Fase 4: Section Landing Page (urutan terbaru)
 
 - [x] Navbar mengambang: logo Yayasan Yuzarsif, tujuh tautan anchor sesuai section baru, tombol donasi lime, menu mobile fungsional. Header tetap `fixed` di semua breakpoint saat menggulir dan tidak menimpa konten hero.
-- [x] Hero gelap: carousel tiga slide berisi badge lime, headline 3 baris, ikon pilar, deskripsi, 2 CTA, gambar utama berukuran ringkas, kartu metrik "3 Pilar", pill kategori, dan cerita samping dengan gambar.
-- [x] Tentang Kami: heading terpusat, dua gambar potret, paragraf, CTA, grid 4 kartu indikator, strip prinsip.
+- [x] Hero gelap: carousel tiga slide berisi badge lime, headline 3 baris, ikon pilar, deskripsi, 2 CTA, gambar utama berukuran ringkas, kartu metrik "3 Pilar", pill kategori, dan cerita samping dengan gambar. Slide bergerak otomatis dengan tombol jeda/putar.
+- [x] Tentang Kami: heading terpusat, dua gambar potret, paragraf, CTA, dan strip prinsip. Kartu indikator dihapus sesuai permintaan.
 - [x] Program Unggulan: carousel horizontal dengan 4 program, tombol sebelumnya/berikutnya, scroll-snap, dan indikator.
 - [x] Donasi yang Sedang Dibuka: section pine berisi carousel tiga kampanye contoh. Setiap kartu memuat foto ringkas berlabel "Foto contoh", label "Data contoh", teks "Menunggu data resmi", dan CTA ke halaman penyiapan.
 - [x] Blog: artikel unggulan + 3 kartu artikel, menggantikan section Kabar.
@@ -109,7 +109,7 @@ Keputusan tindak lanjut:
 - [x] `npm run typecheck` lulus.
 - [x] `npm run format:check` lulus.
 - [x] `npm run build` lulus.
-- [x] E2E Playwright (`npm run test:e2e`) **19 passed**, mencakup:
+- [x] E2E Playwright (`npm run test:e2e`) **20 passed**, mencakup:
   - [x] Urutan tujuh section utama di `main` sesuai permintaan.
   - [x] Muat halaman utama tanpa console error pada QA manual sebelumnya.
   - [x] Semua tautan navbar menuju section yang ada.
@@ -117,6 +117,8 @@ Keputusan tindak lanjut:
   - [x] Audit seluruh tautan dan tombol: target hash ada, rute under-construction punya `page`, nama aksesibel ada.
   - [x] Skip link, Tab/Enter/Space, Escape, Arrow keys pada kontrol yang relevan, dan focus ring terlihat.
   - [x] Carousel hero, program, donasi, dan prinsip berpindah, termasuk lewat keyboard.
+  - [x] Carousel hero bergerak otomatis dan bisa dijeda/diputar; reduced-motion menghentikan autoplay.
+  - [x] Empat kartu statistik about tidak lagi muncul di section Tentang.
   - [x] Header melayang tetap di posisi setelah gulir dan tidak menimpa badge hero di desktop maupun mobile.
   - [x] Accordion FAQ buka/tutup dengan klik dan keyboard.
   - [x] Setiap kartu donasi memuat foto contoh, diberi label data contoh, dan tidak menampilkan `Rp` atau persentase.
