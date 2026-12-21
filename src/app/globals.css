@@ -1,0 +1,193 @@
+@import "tailwindcss";
+
+@theme {
+  --color-forest: #09251e;
+  --color-ink: #0b1e1b;
+  --color-pine: #0e3a2d;
+  --color-moss: #265547;
+  --color-lime: #c7f037;
+  --color-lime-soft: #d7fa5a;
+  --color-lime-deep: #b6de2f;
+  --color-paper: #f3f3f3;
+
+  --font-sans: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+
+  --text-hero: clamp(2.875rem, 5.4vw, 4.5rem);
+  --text-hero--line-height: 0.92;
+  --text-hero--letter-spacing: -0.04em;
+
+  --text-section: clamp(2.125rem, 4.2vw, 3.75rem);
+  --text-section--line-height: 0.98;
+  --text-section--letter-spacing: -0.04em;
+
+  --text-subsection: clamp(1.75rem, 3vw, 2.75rem);
+  --text-subsection--line-height: 1.02;
+  --text-subsection--letter-spacing: -0.035em;
+
+  --text-card-title: 1.5rem;
+  --text-card-title--line-height: 1.15;
+  --text-card-title--letter-spacing: -0.03em;
+
+  --text-lead: 1.125rem;
+  --text-lead--line-height: 1.35;
+  --text-lead--letter-spacing: -0.02em;
+
+  --radius-button: 6px;
+  --radius-card: 12px;
+  --radius-media: 14px;
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --shadow-lift: 0 24px 60px -32px rgb(9 37 30 / 0.45);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-paper);
+    color: var(--color-forest);
+    font-family: var(--font-sans);
+    letter-spacing: -0.02em;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  :where(a, button, summary, [tabindex]):focus-visible {
+    outline: 2px solid var(--color-lime);
+    outline-offset: 3px;
+    border-radius: 4px;
+    box-shadow: 0 0 0 5px var(--color-forest);
+  }
+
+  ::selection {
+    background-color: var(--color-lime);
+    color: var(--color-forest);
+  }
+
+  [id] {
+    scroll-margin-top: 69px;
+  }
+
+  @media (min-width: 1280px) {
+    [id] {
+      scroll-margin-top: 0;
+    }
+  }
+}
+
+@layer components {
+  .hero-cutout {
+    clip-path: polygon(0 0, 55% 0, 55% 59%, 100% 59%, 100% 95%, 0 95%);
+  }
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-rise {
+  animation: rise-in 0.75s var(--ease-out-soft) both;
+}
+
+.hero-rise-1 {
+  animation-delay: 60ms;
+}
+
+.hero-rise-2 {
+  animation-delay: 140ms;
+}
+
+.hero-rise-3 {
+  animation-delay: 220ms;
+}
+
+.hero-rise-4 {
+  animation-delay: 300ms;
+}
+
+.hero-rise-5 {
+  animation-delay: 380ms;
+}
+
+.animate-fade-in {
+  animation: fade-in 0.4s var(--ease-out-soft) both;
+}
+
+.animate-menu-in {
+  animation: menu-in 0.28s var(--ease-out-soft) both;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.7s var(--ease-out-soft),
+    transform 0.7s var(--ease-out-soft);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
