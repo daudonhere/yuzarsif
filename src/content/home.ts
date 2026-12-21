@@ -11,23 +11,58 @@ import type {
 } from "./types";
 
 export const heroContent: HeroContent = {
-  badge: "Yayasan Yuzarsif • Merawat Amanah Umat",
-  titleLines: ["Membangun", "Generasi", "Berdaya"],
-  subtitle:
-    "Bersama Yayasan Yuzarsif, kita hadirkan pesantren yang layak, madrasah yang hidup, dan panti asuhan yang hangat untuk anak-anak yang membutuhkan.",
+  slides: [
+    {
+      id: "generasi-berdaya",
+      badge: "Yayasan Yuzarsif • Merawat Amanah Umat",
+      titleLines: ["Membangun", "Generasi", "Berdaya"],
+      subtitle:
+        "Bersama Yayasan Yuzarsif, kita hadirkan pesantren yang layak, madrasah yang hidup, dan panti asuhan yang hangat untuk anak-anak yang membutuhkan.",
+      primaryCta: { label: "Tunaikan Donasi", href: "/#donasi" },
+      secondaryCta: { label: "Lihat Program", href: "/#program" },
+      mainImage: {
+        src: "/images/hero-santri.webp",
+        alt: "Dua pelajar madrasah berhijab dan berpeci membawa buku di depan gedung sekolah",
+        width: 1600,
+        height: 1067,
+      },
+    },
+    {
+      id: "ruang-belajar",
+      badge: "Pilar Pesantren • Ruang Belajar",
+      titleLines: ["Ruang Belajar", "yang Layak", "dan Aman"],
+      subtitle:
+        "Santri dapat menuntut ilmu dengan lebih tenang ketika tempat tidur, tempat wudu, dan ruang belajarnya layak. Kami mulai dari kebutuhan yang paling dasar.",
+      primaryCta: { label: "Dukung Pesantren", href: "/#donasi" },
+      secondaryCta: { label: "Lihat Program", href: "/#program" },
+      mainImage: {
+        src: "/images/program-asrama.webp",
+        alt: "Pekerja membangun dinding bata untuk asrama pesantren",
+        width: 1067,
+        height: 1600,
+      },
+    },
+    {
+      id: "iman-ilmu",
+      badge: "Pilar Madrasah • Panti Asuhan",
+      titleLines: ["Iman, Ilmu,", "dan Kepedulian", "Berjalan Bersama"],
+      subtitle:
+        "Kami mendampingi madrasah dan panti asuhan agar anak-anak mendapat ruang belajar yang nyaman, pendampingan yang sabar, dan kebutuhan harian yang terpenuhi.",
+      primaryCta: { label: "Dukung Madrasah", href: "/#donasi" },
+      secondaryCta: { label: "Lihat Program", href: "/#program" },
+      mainImage: {
+        src: "/images/about-anak.webp",
+        alt: "Sekelompok siswi madrasah berhijab tersenyum bersama di halaman sekolah",
+        width: 1600,
+        height: 1067,
+      },
+    },
+  ],
   pillars: [
     { icon: "book", label: "Pesantren" },
     { icon: "madrasah", label: "Madrasah" },
     { icon: "hands", label: "Panti Asuhan" },
   ],
-  primaryCta: { label: "Tunaikan Donasi", href: "/#donasi" },
-  secondaryCta: { label: "Lihat Program", href: "/#program" },
-  mainImage: {
-    src: "/images/hero-santri.webp",
-    alt: "Dua pelajar madrasah berhijab dan berpeci membawa buku di depan gedung sekolah",
-    width: 1600,
-    height: 1067,
-  },
   stat: {
     value: "3",
     label: "Pilar Program",
@@ -166,32 +201,38 @@ export const donationContent: DonationContent = {
     "Di sini kami menampilkan kebutuhan yang sedang dikumpulkan. Setiap ajakan diarahkan pada program yang jelas dan dapat ditanyakan langsung kepada pengurus.",
   notice:
     "Data dan foto pada bagian ini adalah contoh untuk pratinjau tampilan. Judul, target, status, dan foto akan diganti dengan data resmi setelah kampanye dibuka.",
-  featured: {
-    id: "asrama-contoh",
-    status: "Contoh kampanye 01",
-    title: "Pembangunan Asrama Pesantren",
-    description:
-      "Contoh ajakan untuk membantu ruang tidur, tempat wudu, dan ruang belajar santri. Detail teknis tidak ditampilkan sampai data resmi tersedia.",
-    image: {
-      src: "/images/program-asrama.webp",
-      alt: "Ilustrasi pekerja membangun dinding bata untuk asrama pesantren",
-      width: 1067,
-      height: 1600,
+  campaigns: [
+    {
+      id: "asrama-contoh",
+      status: "Contoh kampanye 01",
+      title: "Pembangunan Asrama Pesantren",
+      description:
+        "Contoh ajakan untuk membantu ruang tidur, tempat wudu, dan ruang belajar santri. Detail teknis tidak ditampilkan sampai data resmi tersedia.",
+      image: {
+        src: "/images/program-asrama.webp",
+        alt: "Ilustrasi pekerja membangun dinding bata untuk asrama pesantren",
+        width: 1067,
+        height: 1600,
+      },
+      target: "Menunggu data resmi",
+      collected: "Menunggu data resmi",
+      cta: {
+        label: "Tanyakan Donasi",
+        href: underConstructionHref("Donasi: Pembangunan Asrama Pesantren"),
+      },
     },
-    target: "Menunggu data resmi",
-    collected: "Menunggu data resmi",
-    cta: {
-      label: "Tanyakan Donasi",
-      href: underConstructionHref("Donasi: Pembangunan Asrama Pesantren"),
-    },
-  },
-  items: [
     {
       id: "madrasah-contoh",
       status: "Contoh kampanye 02",
       title: "Kelas Madrasah yang Layak",
       description:
         "Contoh ajakan untuk sarana kelas dan sumber belajar. Tidak ada angka yang ditampilkan sebelum data resmi tersedia.",
+      image: {
+        src: "/images/program-madrasah.webp",
+        alt: "Ilustrasi guru mendampingi siswa madrasah di ruang kelas",
+        width: 1600,
+        height: 1067,
+      },
       target: "Menunggu data resmi",
       collected: "Menunggu data resmi",
       cta: {
@@ -205,6 +246,12 @@ export const donationContent: DonationContent = {
       title: "Dapur Sosial Panti Asuhan",
       description:
         "Contoh ajakan untuk pangan dan kebutuhan harian anak asuh. Pengurus akan memverifikasi kebutuhan sebelum kampanye dibuka.",
+      image: {
+        src: "/images/program-dapur.webp",
+        alt: "Ilustrasi relawan mengemas bantuan makanan ke dalam kardus",
+        width: 1600,
+        height: 1067,
+      },
       target: "Menunggu data resmi",
       collected: "Menunggu data resmi",
       cta: {

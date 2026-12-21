@@ -21,7 +21,7 @@ export function Header() {
 
   return (
     <>
-      <header className="fixed inset-x-0 top-0 z-50 bg-white xl:absolute xl:top-8 xl:left-1/2 xl:w-[calc(100%-3rem)] xl:max-w-[1152px] xl:-translate-x-1/2 xl:rounded-[10px]">
+      <header className="fixed inset-x-0 top-0 z-50 bg-white xl:top-8 xl:left-1/2 xl:w-[calc(100%-3rem)] xl:max-w-[1152px] xl:-translate-x-1/2 xl:rounded-[10px]">
         <div className="relative flex h-[69px] items-center justify-between px-5 sm:px-8 xl:h-14 xl:px-10 xl:pr-2.5">
           <Logo onClick={() => closeMenu(false)} />
 

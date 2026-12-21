@@ -42,7 +42,8 @@ Buka `http://localhost:3000`.
 
 - Seluruh copy pada situs ini menggunakan Bahasa Indonesia.
 - Foto adalah ilustrasi stok (Pexels) yang diunduh dan dioptimasi ke WebP, **bukan dokumentasi penerima manfaat Yayasan Yuzarsif**.
-- Bagian "Donasi yang Sedang Dibuka" memakai data dan foto contoh yang diberi label jelas. Tidak ada target, nominal, atau progres donasi rekaan yang ditampilkan sebagai data nyata. Foto memakai aset stok yang sama dengan ilustrasi lain di situs.
+- Hero memakai carousel tiga slide. Setiap slide memuat headline, deskripsi, CTA, dan gambar berukuran ringkas; perpindahan dikendalikan tombol serta geser, tanpa auto-advance.
+- Bagian "Donasi yang Sedang Dibuka" memakai carousel tiga kampanye contoh. Setiap kartu memiliki foto berukuran ringkas berlabel "Foto contoh". Tidak ada target, nominal, atau progres donasi rekaan yang ditampilkan sebagai data nyata.
 - Scrollbar disembunyikan secara visual dengan CSS, tetapi gulir halaman tetap berfungsi normal.
 - Testimoni diganti dengan section prinsip pengelolaan amanah, sesuai keputusan produk.
 - Link yang belum memiliki halaman tujuan diarahkan ke `/under-construction?page=...` agar alur tetap jelas.
@@ -50,5 +51,5 @@ Buka `http://localhost:3000`.
 ## QA
 
 - `npm run lint`, `npm run typecheck`, `npm run format:check`, dan `npm run build` lulus.
-- `npm run test:e2e`: 17 test lulus, termasuk urutan section, keyboard-only, foto dan data contoh donasi, scrollbar tersembunyi tetapi gulir tetap bekerja, dan cek overflow 320px sampai 1920px.
+- `npm run test:e2e`: 19 test lulus, termasuk urutan section, carousel hero dan donasi, header melayang yang tetap di posisi dan tidak menimpa hero, keyboard-only, foto dan data contoh donasi, scrollbar tersembunyi tetapi gulir tetap bekerja, dan cek overflow 320px sampai 1920px.
 - Audit kontras WCAG AA dan Delivery Gate antislop tercatat di `anti-slop/delivery-gate-2026-12-22.md`.

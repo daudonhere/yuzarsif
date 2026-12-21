@@ -17,14 +17,19 @@ export interface ImageAsset {
   height: number;
 }
 
-export interface HeroContent {
+export interface HeroSlide {
+  id: string;
   badge: string;
   titleLines: [string, string, string];
   subtitle: string;
-  pillars: Array<{ icon: IconName; label: string }>;
   primaryCta: ActionLink;
   secondaryCta: ActionLink;
   mainImage: ImageAsset;
+}
+
+export interface HeroContent {
+  slides: HeroSlide[];
+  pillars: Array<{ icon: IconName; label: string }>;
   stat: { value: string; label: string; description: string };
   imageTags: string[];
   sideTitle: string;
@@ -68,13 +73,10 @@ export interface DonationCampaign {
   status: string;
   title: string;
   description: string;
+  image: ImageAsset;
   target: string;
   collected: string;
   cta: ActionLink;
-}
-
-export interface FeaturedDonationCampaign extends DonationCampaign {
-  image: ImageAsset;
 }
 
 export interface DonationContent {
@@ -82,8 +84,7 @@ export interface DonationContent {
   title: string;
   description: string;
   notice: string;
-  featured: FeaturedDonationCampaign;
-  items: DonationCampaign[];
+  campaigns: DonationCampaign[];
 }
 
 export interface Principle {

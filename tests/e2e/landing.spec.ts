@@ -120,6 +120,61 @@ test("desktop navigation and key interactions work", async ({ page }) => {
   await assertNoHorizontalOverflow(page);
 });
 
+test("hero carousel moves between slides", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 960 });
+  await page.goto("/");
+
+  const hero = page.locator("#beranda");
+  const live = hero.locator('[aria-live="polite"]');
+  await expect(page.locator("h1").first()).toContainText("Membangun");
+  await expect(page.locator("h1").first()).toContainText("Berdaya");
+  await expect(live).toContainText("Slide 1 dari 3: Membangun Generasi Berdaya");
+
+  await hero.getByRole("button", { name: "Slide hero berikutnya" }).click();
+  await expect(live).toContainText("Slide 2 dari 3: Ruang Belajar yang Layak dan Aman");
+  await expect(hero.getByRole("img", { name: /Pekerja membangun dinding bata/ })).toBeVisible();
+
+  await hero.getByRole("button", { name: "Slide hero sebelumnya" }).click();
+  await expect(live).toContainText("Slide 1 dari 3: Membangun Generasi Berdaya");
+});
+
+test("header stays afloat and clears hero content", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 960 });
+  await page.goto("/");
+
+  const header = page.locator("header");
+  const headerBox = await header.boundingBox();
+  const badgeBox = await page
+    .locator("#beranda")
+    .getByText("Yayasan Yuzarsif • Merawat Amanah Umat")
+    .boundingBox();
+  expect(headerBox).not.toBeNull();
+  expect(badgeBox).not.toBeNull();
+  expect(badgeBox!.y).toBeGreaterThan(headerBox!.y + headerBox!.height);
+
+  const topBefore = headerBox!.y;
+  await page.evaluate(() => window.scrollTo(0, 1400));
+  await page.waitForFunction(() => window.scrollY > 1000);
+  const topAfter = (await header.boundingBox())?.y ?? 0;
+  expect(topAfter).toBeCloseTo(topBefore, 0);
+  await expect(header).toBeVisible();
+
+  await page.locator("header").getByRole("link", { name: "FAQ", exact: true }).click();
+  await expect(page).toHaveURL(/\/#faq$/);
+  expect((await header.boundingBox())?.y).toBeCloseTo(topBefore, 0);
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+  const mobileHeaderBox = await header.boundingBox();
+  const mobileBadgeBox = await page
+    .locator("#beranda")
+    .getByText("Yayasan Yuzarsif • Merawat Amanah Umat")
+    .boundingBox();
+  expect(mobileHeaderBox).not.toBeNull();
+  expect(mobileBadgeBox).not.toBeNull();
+  expect(mobileBadgeBox!.y).toBeGreaterThan(mobileHeaderBox!.y + mobileHeaderBox!.height);
+});
+
 test("mobile menu works and closes on navigation", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/");
@@ -259,6 +314,16 @@ test("accordion and carousels work with keyboard", async ({ page }) => {
   await page.keyboard.press("Space");
   await expect(live).toContainText("Program 1 dari 4");
 
+  const heroNext = page.getByRole("button", { name: "Slide hero berikutnya" });
+  await heroNext.focus();
+  await page.keyboard.press("Enter");
+  await expect(page.locator('#beranda [aria-live="polite"]')).toContainText("Slide 2 dari 3");
+
+  const campaignNext = page.getByRole("button", { name: "Kampanye berikutnya" });
+  await campaignNext.focus();
+  await page.keyboard.press("Space");
+  await expect(page.locator('#donasi [aria-live="polite"]')).toContainText("Kampanye 2 dari 3");
+
   const principleNext = page.getByRole("button", { name: "Prinsip berikutnya" });
   await principleNext.focus();
   const principleFocusStyle = await principleNext.evaluate((node) => {
@@ -285,11 +350,24 @@ test("donation section is clearly labeled as sample data", async ({ page }) => {
   await expect(
     donation.getByRole("img", { name: /Ilustrasi pekerja membangun dinding bata/ })
   ).toBeVisible();
-  await expect(donation.getByText("Foto contoh", { exact: true })).toBeVisible();
-  expect(await donation.getByText("Menunggu data resmi").count()).toBeGreaterThanOrEqual(2);
+  await expect(
+    donation.getByRole("img", { name: /Ilustrasi guru mendampingi siswa madrasah/ })
+  ).toBeVisible();
+  await expect(
+    donation.getByRole("img", { name: /Ilustrasi relawan mengemas bantuan makanan/ })
+  ).toBeVisible();
+  await expect(donation.getByText("Foto contoh", { exact: true })).toHaveCount(3);
+  expect(await donation.getByText("Menunggu data resmi").count()).toBeGreaterThanOrEqual(6);
 
   const sectionText = (await donation.textContent()) ?? "";
   expect(sectionText).not.toMatch(/Rp\b|\d+\s*%/i);
+
+  const live = donation.locator('[aria-live="polite"]');
+  await expect(live).toContainText("Kampanye 1 dari 3: Pembangunan Asrama Pesantren");
+  await donation.getByRole("button", { name: "Kampanye berikutnya" }).click();
+  await expect(live).toContainText("Kampanye 2 dari 3: Kelas Madrasah yang Layak");
+  await donation.getByRole("button", { name: "Kampanye sebelumnya" }).click();
+  await expect(live).toContainText("Kampanye 1 dari 3: Pembangunan Asrama Pesantren");
 
   await donation.getByRole("link", { name: "Tanyakan Donasi" }).first().click();
   await expect(page).toHaveURL(/under-construction\?page=Donasi/);

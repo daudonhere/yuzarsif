@@ -97,7 +97,7 @@
 
   @media (min-width: 1280px) {
     [id] {
-      scroll-margin-top: 0;
+      scroll-margin-top: 104px;
     }
   }
 }
