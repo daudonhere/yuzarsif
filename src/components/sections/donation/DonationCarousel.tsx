@@ -66,7 +66,7 @@ export function DonationCarousel({ items }: DonationCarouselProps) {
         onScroll={handleScroll}
         tabIndex={0}
         aria-label="Daftar kampanye, geser ke samping untuk melihat kampanye lain"
-        className="no-scrollbar relative -mx-5 flex snap-x snap-mandatory gap-5 overflow-x-auto scroll-smooth px-5 pb-2 sm:-mx-8 sm:px-8 lg:mx-0 lg:px-0"
+        className="no-scrollbar relative flex snap-x snap-mandatory gap-5 overflow-x-auto scroll-smooth pb-2"
       >
         {items.map((campaign, index) => (
           <article

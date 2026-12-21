@@ -35,6 +35,7 @@ Reading this as: landing page fundraising untuk yayasan sosial-pendidikan Indone
 | Carousel konten hero                        | Tiga slide membawa narasi yayasan tanpa menambah section. Slide berganti otomatis setiap 4,5 detik, dengan tombol jeda dan penghormatan `prefers-reduced-motion`. |
 | Gambar hero berukuran ringkas               | Rasio dibatasi 4:3 di mobile dan 16:10 di desktop, dengan gambar samping maksimal 420px, agar teks tetap menjadi fokal.                                           |
 | Header melayang dengan jarak aman           | `fixed` di semua breakpoint. Hero diberi padding atas dan anchor memakai `scroll-margin-top` agar header tidak menutupi judul saat berpindah section.             |
+| Carousel mengikuti lebar kontainer          | Track carousel tidak lagi bleed ke tepi layar. Di mobile kartu berhenti di dalam padding kontainer agar tidak menempel ke sisi kiri dan kanan.                    |
 | Carousel kampanye donasi                    | Kampanye lain dapat dilihat di tempat yang sama, sehingga urutan halaman tetap sesuai daftar yang diminta.                                                        |
 | Kartu sudut 8-16px, tombol 6px              | Radius kecil untuk aksi, radius sedang untuk wadah, sehingga bentuk tidak seragam.                                                                                |
 | Reveal on scroll tipis                      | Mengarahkan perhatian ke bagian yang baru masuk layar tanpa mengganggu pembacaan.                                                                                 |

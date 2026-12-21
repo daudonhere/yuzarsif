@@ -104,7 +104,7 @@ export function HeroCarousel({ content }: HeroCarouselProps) {
         onScroll={handleScroll}
         tabIndex={0}
         aria-label="Slide hero, geser ke samping untuk melihat cerita lain"
-        className="no-scrollbar relative -mx-5 flex snap-x snap-mandatory overflow-x-auto scroll-smooth px-5 sm:-mx-8 sm:px-8 lg:mx-0 lg:px-0"
+        className="no-scrollbar relative flex snap-x snap-mandatory overflow-x-auto scroll-smooth pb-2"
       >
         {slides.map((slide, index) => (
           <article

@@ -109,7 +109,7 @@ Keputusan tindak lanjut:
 - [x] `npm run typecheck` lulus.
 - [x] `npm run format:check` lulus.
 - [x] `npm run build` lulus.
-- [x] E2E Playwright (`npm run test:e2e`) **20 passed**, mencakup:
+- [x] E2E Playwright (`npm run test:e2e`) **21 passed**, mencakup:
   - [x] Urutan tujuh section utama di `main` sesuai permintaan.
   - [x] Muat halaman utama tanpa console error pada QA manual sebelumnya.
   - [x] Semua tautan navbar menuju section yang ada.
@@ -119,6 +119,7 @@ Keputusan tindak lanjut:
   - [x] Carousel hero, program, donasi, dan prinsip berpindah, termasuk lewat keyboard.
   - [x] Carousel hero bergerak otomatis dan bisa dijeda/diputar; reduced-motion menghentikan autoplay.
   - [x] Empat kartu statistik about tidak lagi muncul di section Tentang.
+  - [x] Kartu carousel hero, program, dan donasi tidak menempel ke sisi kiri/kanan di 320px dan 390px.
   - [x] Header melayang tetap di posisi setelah gulir dan tidak menimpa badge hero di desktop maupun mobile.
   - [x] Accordion FAQ buka/tutup dengan klik dan keyboard.
   - [x] Setiap kartu donasi memuat foto contoh, diberi label data contoh, dan tidak menampilkan `Rp` atau persentase.

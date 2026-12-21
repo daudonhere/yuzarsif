@@ -205,6 +205,34 @@ test("header stays afloat and clears hero content", async ({ page }) => {
   expect(mobileBadgeBox!.y).toBeGreaterThan(mobileHeaderBox!.y + mobileHeaderBox!.height);
 });
 
+test("mobile carousels keep clear side gutters", async ({ page }) => {
+  for (const width of [320, 390]) {
+    await page.setViewportSize({ width, height: 844 });
+    await page.goto("/");
+    await page.waitForTimeout(300);
+
+    const boxes = await page.evaluate(() => {
+      const firstBox = (selector: string) => {
+        const node = document.querySelector(selector);
+        if (!node) return null;
+        const rect = node.getBoundingClientRect();
+        return { left: Math.round(rect.left), right: Math.round(rect.right) };
+      };
+      return {
+        hero: firstBox('#beranda [aria-roledescription="slide"]'),
+        program: firstBox('#program [aria-roledescription="slide"]'),
+        donation: firstBox('#donasi [aria-roledescription="slide"]'),
+      };
+    });
+
+    for (const [name, box] of Object.entries(boxes)) {
+      expect(box, `${name} at ${width}px`).not.toBeNull();
+      expect(box!.left, `${name} left at ${width}px`).toBeGreaterThanOrEqual(16);
+      expect(box!.right, `${name} right at ${width}px`).toBeLessThanOrEqual(width - 16);
+    }
+  }
+});
+
 test("mobile menu works and closes on navigation", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/");
