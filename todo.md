@@ -134,7 +134,7 @@ Keputusan tindak lanjut:
 - [x] Commit awal `bb664d2 feat: build Yayasan Yuzarsif landing page`.
 - [x] Push awal ke `git@github.com:daudonhere/yuzarsif.git` branch `main`.
 - [x] Perbaikan kontras, E2E keyboard, dan Delivery Gate di-commit sebagai `2738ea3`.
-- [x] Perubahan struktur homepage, donasi contoh, dan documentation update di-commit dan di-push.
+- [x] Perubahan struktur homepage, donasi contoh, dan documentation update di-commit sebagai `dbf75a2` dan di-push.
 - [x] Laporkan ringkasan hasil, hasil tes, dan tautan commit.
 
 ## Catatan Penyimpangan & Tindak Lanjut
