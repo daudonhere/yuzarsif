@@ -65,7 +65,7 @@ export function AboutSection() {
                 </li>
               ))}
             </ul>
-            <p className="text-forest/55 mt-3 text-[12px] leading-snug">{content.statsNote}</p>
+            <p className="text-forest/65 mt-3 text-[12px] leading-snug">{content.statsNote}</p>
           </Reveal>
 
           <Reveal delay={200} className="order-3 lg:mt-[200px] xl:mt-[220px]">

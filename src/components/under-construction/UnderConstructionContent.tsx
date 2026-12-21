@@ -53,7 +53,7 @@ export function UnderConstructionContent() {
           </div>
 
           <div className="border-paper/10 mt-10 border-t pt-6">
-            <p className="text-paper/45 text-[13px] font-medium tracking-[0.1em] uppercase">
+            <p className="text-paper/60 text-[13px] font-medium tracking-[0.1em] uppercase">
               Yang sudah bisa dijelajahi
             </p>
             <ul className="mt-3 flex flex-wrap gap-x-6 gap-y-2">
@@ -85,7 +85,7 @@ export function UnderConstructionFallback() {
           <Badge>Halaman dalam Penyiapan</Badge>
           <div className="mt-6 h-14 w-full max-w-[520px] rounded-[8px] bg-white/10" />
           <div className="mt-3 h-14 w-2/3 max-w-[360px] rounded-[8px] bg-white/10" />
-          <p className="text-lead text-paper/60 mt-6">Menyiapkan halaman...</p>
+          <p className="text-lead text-paper/70 mt-6">Menyiapkan halaman...</p>
         </div>
         <div className="bg-ink mx-auto aspect-[4/5] w-full max-w-[420px] rounded-[24px]" />
       </Container>

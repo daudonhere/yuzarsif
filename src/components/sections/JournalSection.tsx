@@ -75,7 +75,7 @@ export function JournalSection() {
                   />
                 </figure>
                 <div className="flex flex-1 flex-col px-2 pt-5 pb-2">
-                  <p className="text-paper/50 text-[12px] font-medium tracking-[0.1em] uppercase">
+                  <p className="text-paper/60 text-[12px] font-medium tracking-[0.1em] uppercase">
                     {article.tag}
                   </p>
                   <h3 className="mt-2 text-[21px] leading-[1.15] font-medium tracking-[-0.03em]">

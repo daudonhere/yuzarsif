@@ -36,7 +36,7 @@ Referensi visual: `https://veliora.framer.ai/` (warna, proporsi, tata letak, tip
 
 ## Fase 2: Aset Visual
 
-- [ ] Buat aset gambar orisinal bernuansa dokumenter untuk pesantren, madrasah, dan panti asuhan (bukan foto orang nyata sebagai testimoni/tim). **Catatan:** generator gambar gagal karena kuota habis; sebagai gantinya dipakai foto stok Pexels berformat WebP sebagai ilustrasi. Tidak dipakai sebagai testimoni/tim nyata, dan disclaimer sudah ada di footer.
+- [ ] Buat aset gambar orisinal bernuansa dokumenter untuk pesantren, madrasah, dan panti asuhan (bukan foto orang nyata sebagai testimoni/tim). **Catatan 22 Desember 2026:** generator gambar masih tidak tersedia karena kuota/balance API, sebagai gantinya dipakai foto stok Pexels WebP sebagai ilustrasi. Tidak dipakai sebagai testimoni/tim nyata, dan disclaimer sudah ada di footer. Item ini menunggu foto resmi dari yayasan atau persetujuan untuk mengganti aset.
 - [x] Aset minimum:
   - Hero utama (potret santri/anak madrasah).
   - Hero samping (anak-anak madrasah).
@@ -104,20 +104,22 @@ Referensi visual: `https://veliora.framer.ai/` (warna, proporsi, tata letak, tip
 - [x] `npm run lint` lulus.
 - [x] `npm run typecheck` lulus.
 - [x] `npm run build` lulus.
-- [x] E2E Playwright (`npm run test:e2e`) — **12 passed**, mencakup:
+- [x] E2E Playwright (`npm run test:e2e`) — **15 passed**, mencakup:
   - [x] Muat halaman utama (manual browser check juga tanpa console error).
   - [x] Semua tautan navbar menuju section yang ada.
-  - [x] Menu mobile buka/tutup dengan klik (Escape sudah diimplementasi, belum di-test otomatis).
-  - [x] Tabs pilar mengganti konten/gambar.
-  - [x] Carousel program dan prinsip berpindah.
-  - [x] Accordion FAQ buka/tutup.
+  - [x] Menu mobile buka/tutup dengan klik, Escape, Enter/Space, dan fokus kembali ke tombol.
+  - [x] Audit seluruh tautan dan tombol: hasil nyata, target ada, nama aksesibel ada.
+  - [x] Skip link, Tab/Shift+Tab, Enter, Space, Arrow keys, dan focus ring terlihat.
+  - [x] Tabs pilar mengganti konten/gambar, termasuk lewat keyboard.
+  - [x] Carousel program dan prinsip berpindah, termasuk lewat keyboard.
+  - [x] Accordion FAQ buka/tutup dengan klik dan keyboard.
   - [x] Tautan halaman lain menuju `/under-construction` dan menampilkan nama halaman.
   - [x] Tombol kembali dari under-construction ke beranda.
   - [x] Tidak ada horizontal overflow di 320, 360, 390, 414, 768, 1024, 1280, 1440, 1920.
 - [x] Screenshot verifikasi visual desktop 1440 dan mobile 390 sudah diambil saat QA manual.
-- [ ] Cek kontras WCAG AA untuk teks utama (belum diukur dengan tool audit).
-- [ ] Cek keyboard-only otomatis: Tab, Enter, Space, Escape, fokus terlihat (implementasi ada, test otomatis belum).
-- [ ] Audit Delivery Gate antislop dan catat hasilnya.
+- [x] Cek kontras WCAG AA untuk teks utama. Menggunakan `contrast-check.py`, 11 pasangan gagal diperbaiki, lalu seluruh pasangan lulus. Detail di `anti-slop/delivery-gate-2026-12-22.md`.
+- [x] Cek keyboard-only otomatis: Tab, Enter, Space, Escape, Arrow keys, dan fokus terlihat.
+- [x] Audit Delivery Gate antislop dan catat hasilnya di `anti-slop/delivery-gate-2026-12-22.md` (semua blok PASS).
 
 ## Fase 8: Dokumentasi dan Pengiriman
 
@@ -125,6 +127,7 @@ Referensi visual: `https://veliora.framer.ai/` (warna, proporsi, tata letak, tip
 - [x] Pastikan tidak ada rahasia atau file sementara di repo.
 - [x] Commit dengan pesan konvensional: `bb664d2 feat: build Yayasan Yuzarsif landing page`.
 - [x] Push ke `git@github.com:daudonhere/yuzarsif.git` branch `main`.
+- [x] Perbaikan kontras, E2E keyboard, dan Delivery Gate sudah di-commit dan di-push menyusul commit awal.
 - [x] Laporkan ringkasan hasil, hasil tes, dan tautan commit.
 
 ## Catatan Penyimpangan & Tindak Lanjut
@@ -132,7 +135,7 @@ Referensi visual: `https://veliora.framer.ai/` (warna, proporsi, tata letak, tip
 1. Aset visual memakai foto stok Pexels (WebP) karena generator gambar tidak tersedia; bukan aset orisinal dan bukan dokumentasi Yayasan Yuzarsif. Sudah dinyatakan di footer. Jika diperlukan, ganti dengan foto resmi yayasan.
 2. Folder `src/features` tidak dibuat; komponen stateful ditempatkan berdampingan dengan section agar keterkaitan kode lebih jelas.
 3. `DecorativeLines` tidak dibuat sebagai primitif terpisah; dekorasi garis diwujudkan lewat `HandsLineArt` dan `UnderConstructionArt`.
-4. E2E belum menguji Escape menu mobile dan audit WCAG/kontras; keduanya perlu menyusul bila diperlukan.
+4. Escape menu mobile, keyboard-only, dan audit WCAG/kontras sudah diuji otomatis pada 22 Desember 2026. Hasilnya ada di `anti-slop/delivery-gate-2026-12-22.md`.
 
 ## Kriteria Selesai MVP
 

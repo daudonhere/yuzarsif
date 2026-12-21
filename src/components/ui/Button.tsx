@@ -30,7 +30,7 @@ const VARIANT_CLASSES: Record<ButtonVariant, string> = {
   "outline-dark":
     "border border-forest/30 text-forest hover:border-forest hover:bg-forest hover:text-paper active:bg-forest/85",
   "text-light": "px-0 text-lime hover:text-paper",
-  "text-dark": "px-0 text-forest hover:text-forest/60",
+  "text-dark": "px-0 text-forest hover:text-forest/65",
 };
 
 export function Button({

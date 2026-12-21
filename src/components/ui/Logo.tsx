@@ -32,7 +32,7 @@ export function Logo({ variant = "dark", className, onClick }: LogoProps) {
         <span
           className={cn(
             "text-[9px] font-medium tracking-[0.22em] uppercase",
-            isLight ? "text-paper/65" : "text-forest/60"
+            isLight ? "text-paper/65" : "text-forest/65"
           )}
         >
           Yayasan

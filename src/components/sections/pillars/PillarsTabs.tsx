@@ -54,7 +54,7 @@ export function PillarsTabs({ items }: PillarsTabsProps) {
           aria-hidden="true"
           className="from-forest/60 absolute inset-0 bg-gradient-to-t via-transparent to-transparent"
         />
-        <figcaption className="absolute right-5 bottom-5 left-5 flex items-end justify-between gap-4">
+        <figcaption className="bg-forest/90 absolute right-5 bottom-5 left-5 flex items-end justify-between gap-4 rounded-[6px] px-3 py-2">
           <span className="text-paper/75 text-[13px] font-medium tracking-[0.14em] uppercase">
             {active.index} / {String(items.length).padStart(2, "0")}
           </span>
@@ -107,7 +107,7 @@ export function PillarsTabs({ items }: PillarsTabsProps) {
                 <span
                   className={cn(
                     "mt-1 inline-flex shrink-0 items-center gap-2 text-[12px] font-medium tracking-[0.12em]",
-                    selected ? "text-lime" : "text-paper/35"
+                    selected ? "text-lime" : "text-paper/60"
                   )}
                 >
                   <span

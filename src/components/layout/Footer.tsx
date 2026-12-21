@@ -29,7 +29,7 @@ export function Footer() {
           <Reveal delay={120} className="grid grid-cols-2 gap-x-6 gap-y-8 sm:grid-cols-3 lg:pt-2">
             {content.columns.map((column) => (
               <div key={column.title}>
-                <h3 className="text-paper/45 text-[13px] font-medium tracking-[0.12em] uppercase">
+                <h3 className="text-paper/60 text-[13px] font-medium tracking-[0.12em] uppercase">
                   {column.title}
                 </h3>
                 <ul className="mt-4 space-y-3">
@@ -78,7 +78,7 @@ export function Footer() {
         </div>
 
         <div className="border-paper/10 mt-8 flex flex-col gap-5 border-t pt-6 lg:flex-row lg:items-center lg:justify-between">
-          <p className="text-paper/50 max-w-[640px] text-[13px] leading-relaxed">
+          <p className="text-paper/60 max-w-[640px] text-[13px] leading-relaxed">
             {content.disclaimer}
           </p>
           <div className="text-paper/55 flex flex-wrap items-center gap-x-5 gap-y-3 text-[13px]">

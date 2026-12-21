@@ -61,6 +61,22 @@
     box-shadow: 0 0 0 5px var(--color-forest);
   }
 
+  :where(
+    a[href],
+    button:not(:disabled),
+    summary,
+    select,
+    [role="button"],
+    [role="tab"],
+    [role="switch"]
+  ) {
+    cursor: pointer;
+  }
+
+  :where(:disabled, [aria-disabled="true"]) {
+    cursor: not-allowed;
+  }
+
   ::selection {
     background-color: var(--color-lime);
     color: var(--color-forest);

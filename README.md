@@ -41,3 +41,9 @@ Buka `http://localhost:3000`.
 - Seluruh copy pada situs ini menggunakan Bahasa Indonesia.
 - Foto adalah ilustrasi stok (Pexels) yang diunduh dan dioptimasi ke WebP, **bukan dokumentasi penerima manfaat Yayasan Yuzarsif**.
 - Link yang belum memiliki halaman tujuan diarahkan ke `/under-construction?page=...` agar alur tetap jelas.
+
+## QA
+
+- `npm run lint`, `npm run typecheck`, `npm run format:check`, dan `npm run build` lulus.
+- `npm run test:e2e`: 15 test lulus, termasuk keyboard-only dan cek overflow 320px sampai 1920px.
+- Audit kontras WCAG AA dan Delivery Gate antislop tercatat di `anti-slop/delivery-gate-2026-12-22.md`.

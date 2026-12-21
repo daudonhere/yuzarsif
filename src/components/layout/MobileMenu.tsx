@@ -49,7 +49,7 @@ export function MobileMenu({ onClose }: MobileMenuProps) {
       className="animate-menu-in bg-forest text-paper fixed inset-x-0 top-[69px] bottom-0 z-40 overflow-y-auto xl:hidden"
     >
       <div className="flex min-h-full flex-col px-5 pt-4 pb-8 sm:px-8">
-        <p className="text-paper/45 text-[12px] font-medium tracking-[0.2em] uppercase">Menu</p>
+        <p className="text-paper/60 text-[12px] font-medium tracking-[0.2em] uppercase">Menu</p>
 
         <nav aria-label="Navigasi seluler" className="mt-2">
           <ul className="divide-paper/10 divide-y">
@@ -62,7 +62,7 @@ export function MobileMenu({ onClose }: MobileMenuProps) {
                   className="text-paper hover:text-lime flex items-center justify-between py-4 text-[28px] leading-none font-medium tracking-[-0.04em] transition-colors duration-200"
                 >
                   {item.label}
-                  <span className="text-paper/35 text-[12px] font-normal tracking-[0.08em]">
+                  <span className="text-paper/60 text-[12px] font-normal tracking-[0.08em]">
                     {String(index + 1).padStart(2, "0")}
                   </span>
                 </Link>

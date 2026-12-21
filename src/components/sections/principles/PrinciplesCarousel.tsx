@@ -25,10 +25,10 @@ function PrinciplePreview({ principle, className }: { principle: Principle; clas
         <Icon name={principle.icon} className="size-6" />
       </span>
       <h3 className="text-card-title text-paper/85 mt-5 font-medium">{principle.title}</h3>
-      <p className="text-paper/45 mt-1 text-[12px] font-medium tracking-[0.1em] uppercase">
+      <p className="text-paper/75 mt-1 text-[12px] font-medium tracking-[0.1em] uppercase">
         {principle.label}
       </p>
-      <p className="text-paper/60 mt-4 line-clamp-3 text-[15px] leading-[1.45]">
+      <p className="text-paper/75 mt-4 line-clamp-3 text-[15px] leading-[1.45]">
         {principle.description}
       </p>
     </article>

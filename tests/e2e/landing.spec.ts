@@ -68,7 +68,9 @@ test("desktop navigation and key interactions work", async ({ page }) => {
   await pilar.getByRole("tab", { name: "Memajukan Madrasah" }).click();
   await expect(pilar.getByText("Mendukung guru, kurikulum, buku, dan sarana kelas")).toBeVisible();
   await pilar.getByRole("tab", { name: "Merawat Anak Panti Asuhan" }).click();
-  await expect(pilar.getByText("Memenuhi kebutuhan pangan, pendidikan, kesehatan dasar")).toBeVisible();
+  await expect(
+    pilar.getByText("Memenuhi kebutuhan pangan, pendidikan, kesehatan dasar")
+  ).toBeVisible();
 
   // Focus section
   const fokus = page.locator("#fokus");
@@ -80,7 +82,7 @@ test("desktop navigation and key interactions work", async ({ page }) => {
   // Programs carousel
   const next = page.getByRole("button", { name: "Program berikutnya" }).first();
   const prev = page.getByRole("button", { name: "Program sebelumnya" }).first();
-  const live = page.locator("#program [aria-live=\"polite\"]");
+  const live = page.locator('#program [aria-live="polite"]');
   await next.click();
   await expect(live).toContainText("Program 2 dari 4");
   await prev.click();
@@ -97,9 +99,13 @@ test("desktop navigation and key interactions work", async ({ page }) => {
   await faq.scrollIntoViewIfNeeded();
   const firstQuestion = faq.getByRole("button", { name: "Bagaimana donasi saya disalurkan?" });
   await expect(firstQuestion).toHaveAttribute("aria-expanded", "true");
-  const secondQuestion = faq.getByRole("button", { name: "Bisakah saya berdonasi khusus untuk pembangunan pesantren?" });
+  const secondQuestion = faq.getByRole("button", {
+    name: "Bisakah saya berdonasi khusus untuk pembangunan pesantren?",
+  });
   await secondQuestion.click();
-  await expect(faq.getByText("Sampaikan tujuan donasi Anda saat menghubungi pengurus")).toBeVisible();
+  await expect(
+    faq.getByText("Sampaikan tujuan donasi Anda saat menghubungi pengurus")
+  ).toBeVisible();
   await expect(secondQuestion).toHaveAttribute("aria-expanded", "true");
   await secondQuestion.click();
   await expect(secondQuestion).toHaveAttribute("aria-expanded", "false");
@@ -137,6 +143,143 @@ test("404 page offers recovery links", async ({ page }) => {
   await expect(page.getByRole("heading", { name: "Halaman tidak ditemukan" })).toBeVisible();
   await page.getByRole("link", { name: "Kembali ke Beranda", exact: true }).click();
   await expect(page).toHaveURL(/\/#beranda$/);
+});
+
+test("every control has a real destination or behavior", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 960 });
+  await page.goto("/");
+
+  const audit = await page.evaluate(() => {
+    const badLinks: string[] = [];
+    const badButtons: string[] = [];
+
+    for (const link of Array.from(document.querySelectorAll("a[href]"))) {
+      const href = link.getAttribute("href") ?? "";
+      const label = (link.getAttribute("aria-label") || link.textContent || "").trim();
+      const url = new URL(href, window.location.origin);
+      if (!label) badLinks.push(`tanpa nama: ${href}`);
+      if (url.origin !== window.location.origin) continue;
+      if (url.pathname === "/" && url.hash) {
+        const id = decodeURIComponent(url.hash.slice(1));
+        if (!document.getElementById(id)) badLinks.push(`target tidak ada: ${href}`);
+      } else if (url.pathname === "/under-construction") {
+        if (!url.searchParams.get("page")) badLinks.push(`page kosong: ${href}`);
+      } else if (url.pathname !== "/") {
+        badLinks.push(`rute tidak dikenal: ${href}`);
+      }
+    }
+
+    for (const button of Array.from(document.querySelectorAll("button"))) {
+      const label = (button.getAttribute("aria-label") || button.textContent || "").trim();
+      if (!label) badButtons.push("tombol tanpa nama");
+      if (button.type !== "button" && button.type !== "submit") {
+        badButtons.push(`tipe tombol tidak terduga: ${button.type}`);
+      }
+    }
+
+    return {
+      badLinks,
+      badButtons,
+      links: document.querySelectorAll("a[href]").length,
+      buttons: document.querySelectorAll("button").length,
+    };
+  });
+
+  expect(audit.badLinks).toEqual([]);
+  expect(audit.badButtons).toEqual([]);
+  expect(audit.links).toBeGreaterThan(10);
+  expect(audit.buttons).toBeGreaterThan(5);
+
+  await page.getByRole("link", { name: "Kebijakan Privasi" }).first().click();
+  await expect(page).toHaveURL(/under-construction\?page=Kebijakan/);
+  await page.getByRole("link", { name: "Kembali ke Beranda", exact: true }).click();
+  await expect(page).toHaveURL(/\/#beranda$/);
+});
+
+test("keyboard-only navigation reaches, activates, and escapes controls", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+
+  const skipLink = page.getByRole("link", { name: "Lewati ke konten utama" });
+  await page.keyboard.press("Tab");
+  await expect(skipLink).toBeFocused();
+  const focusStyle = await skipLink.evaluate((node) => {
+    const style = getComputedStyle(node);
+    return { style: style.outlineStyle, width: style.outlineWidth };
+  });
+  expect(focusStyle.style).not.toBe("none");
+  expect(parseFloat(focusStyle.width)).toBeGreaterThanOrEqual(2);
+  await page.keyboard.press("Enter");
+  await expect(page).toHaveURL(/#konten$/);
+
+  await page.goto("/");
+  const toggle = page.getByRole("button", { name: "Buka menu" });
+  for (let i = 0; i < 3; i++) await page.keyboard.press("Tab");
+  await expect(toggle).toBeFocused();
+  await page.keyboard.press("Enter");
+
+  const dialog = page.getByRole("dialog", { name: "Menu navigasi" });
+  const firstMenuLink = dialog.getByRole("link").first();
+  await expect(dialog).toBeVisible();
+  await expect(firstMenuLink).toBeFocused();
+  await page.keyboard.press("Escape");
+  await expect(dialog).toBeHidden();
+  await expect(toggle).toBeFocused();
+
+  await page.keyboard.press("Space");
+  await expect(firstMenuLink).toBeFocused();
+  await page.keyboard.press("Tab");
+  await expect(dialog.getByRole("link").nth(1)).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(page).toHaveURL(/#tentang$/);
+  await expect(dialog).toBeHidden();
+});
+
+test("tabs, accordion, and carousel work with keyboard", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 960 });
+  await page.goto("/");
+
+  const firstTab = page.getByRole("tab", { name: "Membangun Pesantren" });
+  const secondTab = page.getByRole("tab", { name: "Memajukan Madrasah" });
+  await firstTab.focus();
+  await expect(firstTab).toHaveAttribute("aria-selected", "true");
+  await page.keyboard.press("ArrowDown");
+  await expect(secondTab).toBeFocused();
+  await expect(secondTab).toHaveAttribute("aria-selected", "true");
+  await page.keyboard.press("Home");
+  await expect(firstTab).toHaveAttribute("aria-selected", "true");
+
+  const question = page
+    .locator("#faq")
+    .getByRole("button", { name: "Bagaimana donasi saya disalurkan?" });
+  await question.focus();
+  await page.keyboard.press("Space");
+  await expect(question).toHaveAttribute("aria-expanded", "false");
+  await page.keyboard.press("Space");
+  await expect(question).toHaveAttribute("aria-expanded", "true");
+  await page.keyboard.press("Enter");
+  await expect(question).toHaveAttribute("aria-expanded", "false");
+
+  const live = page.locator('#program [aria-live="polite"]');
+  const next = page.getByRole("button", { name: "Program berikutnya" }).first();
+  const prev = page.getByRole("button", { name: "Program sebelumnya" }).first();
+  await next.focus();
+  await page.keyboard.press("Enter");
+  await expect(live).toContainText("Program 2 dari 4");
+  await prev.focus();
+  await page.keyboard.press("Space");
+  await expect(live).toContainText("Program 1 dari 4");
+
+  const principleNext = page.getByRole("button", { name: "Prinsip berikutnya" });
+  await principleNext.focus();
+  const principleFocusStyle = await principleNext.evaluate((node) => {
+    const style = getComputedStyle(node);
+    return { style: style.outlineStyle, width: style.outlineWidth };
+  });
+  expect(principleFocusStyle.style).not.toBe("none");
+  expect(parseFloat(principleFocusStyle.width)).toBeGreaterThanOrEqual(2);
+  await page.keyboard.press("Enter");
+  await expect(page.locator('#amanah article[aria-live="polite"]')).toContainText("Terverifikasi");
 });
 
 for (const viewport of viewports) {
